@@ -1,7 +1,7 @@
 
-/* ==========================================
-   AURWICK PERFUMES — WEBSITE JAVASCRIPT
-========================================== */
+/* ============================================
+   AURWICK PERFUMES — WEBSITE FUNCTIONS
+============================================ */
 
 
 /* LOADER */
@@ -12,7 +12,7 @@ window.addEventListener("load", () => {
 
     setTimeout(() => {
         loader.classList.add("hide");
-    }, 900);
+    }, 700);
 
 });
 
@@ -24,17 +24,9 @@ const backTop = document.getElementById("backTop");
 
 window.addEventListener("scroll", () => {
 
-    if (window.scrollY > 50) {
-        header.classList.add("scrolled");
-    } else {
-        header.classList.remove("scrolled");
-    }
+    header.classList.toggle("scrolled", window.scrollY > 50);
 
-    if (window.scrollY > 500) {
-        backTop.classList.add("show");
-    } else {
-        backTop.classList.remove("show");
-    }
+    backTop.classList.toggle("show", window.scrollY > 450);
 
 }, { passive: true });
 
@@ -63,6 +55,7 @@ menuBtn.addEventListener("click", () => {
 
 });
 
+
 document.querySelectorAll(".nav-link").forEach(link => {
 
     link.addEventListener("click", () => {
@@ -75,21 +68,19 @@ document.querySelectorAll(".nav-link").forEach(link => {
 });
 
 
-/* ACTIVE NAV LINK */
+/* NAVIGATION HIGHLIGHT */
 
 const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll(".nav-link");
 
 window.addEventListener("scroll", () => {
 
-    let current = "";
+    let currentSection = "";
 
     sections.forEach(section => {
 
-        const sectionTop = section.offsetTop - 150;
-
-        if (window.scrollY >= sectionTop) {
-            current = section.getAttribute("id");
+        if (window.scrollY >= section.offsetTop - 180) {
+            currentSection = section.id;
         }
 
     });
@@ -98,7 +89,7 @@ window.addEventListener("scroll", () => {
 
         link.classList.remove("active");
 
-        if (link.getAttribute("href") === "#" + current) {
+        if (link.getAttribute("href") === "#" + currentSection) {
             link.classList.add("active");
         }
 
@@ -129,16 +120,19 @@ const revealObserver = new IntersectionObserver((entries) => {
     threshold: 0.12
 });
 
+
 revealElements.forEach(element => {
+
     revealObserver.observe(element);
+
 });
 
 
-/* GOLD PARTICLES */
+/* PARTICLES */
 
 const particleContainer = document.getElementById("particles");
 
-for (let i = 0; i < 35; i++) {
+for (let i = 0; i < 40; i++) {
 
     const particle = document.createElement("span");
 
@@ -150,74 +144,43 @@ for (let i = 0; i < 35; i++) {
         (8 + Math.random() * 15) + "s";
 
     particle.style.animationDelay =
-        (Math.random() * 12) + "s";
+        (Math.random() * 15) + "s";
 
     particle.style.opacity =
-        Math.random() * 0.4;
+        (0.15 + Math.random() * 0.5);
+
+    particle.style.width =
+        (1 + Math.random() * 3) + "px";
+
+    particle.style.height =
+        particle.style.width;
 
     particleContainer.appendChild(particle);
 
 }
 
 
-/* BOTTLE SCROLL PARALLAX */
+/* BOTTLE PARALLAX */
 
-const signatureBottle = document.querySelector(".hero-bottle");
-
-let bottleScrollTicking = false;
-
-function updateBottleParallax() {
-
-    if (!signatureBottle) return;
-
-    const scrollY = window.scrollY;
-
-    const movement = Math.max(
-        -70,
-        Math.min(70, scrollY * -0.12)
-    );
-
-    const rotation = Math.max(
-        -4,
-        Math.min(4, scrollY * 0.006)
-    );
-
-    signatureBottle.style.setProperty(
-        "--bottle-scroll",
-        `${movement}px`
-    );
-
-    signatureBottle.style.setProperty(
-        "--bottle-rotation",
-        `${rotation}deg`
-    );
-
-    bottleScrollTicking = false;
-
-}
+const heroBottle = document.querySelector(".hero-bottle");
 
 window.addEventListener("scroll", () => {
 
-    if (!bottleScrollTicking) {
+    if (!heroBottle) return;
 
-        requestAnimationFrame(updateBottleParallax);
+    const scroll = window.scrollY;
 
-        bottleScrollTicking = true;
+    const movement = Math.min(scroll * -0.10, 60);
 
-    }
+    heroBottle.style.setProperty(
+        "--bottle-scroll",
+        movement + "px"
+    );
 
 }, { passive: true });
 
-updateBottleParallax();
 
-
-/* PRODUCT DATA */
-
-/*
-   NOTE:
-   Product prices below are sample prices.
-   Replace these with your actual prices before launch.
-*/
+/* PRODUCT DATABASE */
 
 const products = [
 
@@ -312,23 +275,20 @@ function renderProducts(list = products) {
 
     productGrid.innerHTML = "";
 
-    list.forEach((product, index) => {
+    list.forEach(product => {
+
+        const originalIndex = products.indexOf(product);
 
         const card = document.createElement("article");
 
         card.className = "product-card reveal visible";
-
-        card.style.setProperty(
-            "--delay",
-            `${index * 0.06}s`
-        );
 
         card.innerHTML = `
 
             <div class="product-image">
 
                 <span class="product-number">
-                    0${index + 1}
+                    ${String(originalIndex + 1).padStart(2, "0")}
                 </span>
 
                 <img
@@ -353,16 +313,12 @@ function renderProducts(list = products) {
                     ₹${product.price}
                 </div>
 
-                <div class="product-actions">
-
-                    <button
-                        class="add-cart"
-                        data-index="${index}"
-                    >
-                        ADD TO CART +
-                    </button>
-
-                </div>
+                <button
+                    class="add-cart"
+                    data-index="${originalIndex}"
+                >
+                    ADD TO COLLECTION +
+                </button>
 
             </div>
 
@@ -374,10 +330,11 @@ function renderProducts(list = products) {
 
 }
 
+
 renderProducts();
 
 
-/* CART */
+/* CART DATABASE */
 
 let cart = [];
 
@@ -395,9 +352,9 @@ productGrid.addEventListener("click", (event) => {
 
     if (!button) return;
 
-    const index = Number(button.dataset.index);
+    const productIndex = Number(button.dataset.index);
 
-    const product = products[index];
+    const product = products[productIndex];
 
     cart.push(product);
 
@@ -454,7 +411,6 @@ function updateCart() {
             <button
                 class="cart-remove"
                 data-remove="${index}"
-                aria-label="Remove item"
             >
                 ×
             </button>
@@ -470,7 +426,7 @@ function updateCart() {
 }
 
 
-/* REMOVE FROM CART */
+/* REMOVE CART ITEM */
 
 cartItems.addEventListener("click", (event) => {
 
@@ -509,6 +465,7 @@ cartOverlay.addEventListener("click", (event) => {
 
 });
 
+
 function closeCart() {
 
     cartOverlay.classList.remove("open");
@@ -517,7 +474,7 @@ function closeCart() {
 }
 
 
-/* WHATSAPP CHECKOUT */
+/* WHATSAPP ORDER */
 
 document.getElementById("checkoutBtn").addEventListener("click", () => {
 
@@ -563,7 +520,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
 });
 
 
-/* TOAST */
+/* TOAST MESSAGE */
 
 const toast = document.getElementById("toast");
 
@@ -617,20 +574,6 @@ function performSearch() {
 
     const query = searchInput.value.trim().toLowerCase();
 
-    if (!query) {
-
-        renderProducts();
-
-        searchPanel.classList.remove("open");
-
-        document.getElementById("collection").scrollIntoView({
-            behavior: "smooth"
-        });
-
-        return;
-
-    }
-
     const filtered = products.filter(product => {
 
         return (
@@ -671,10 +614,7 @@ searchInput.addEventListener("keydown", (event) => {
 
 /* REVIEWS SLIDER */
 
-/*
-   These are sample placeholder testimonials.
-   Replace them with genuine customer reviews.
-*/
+/* Placeholder content — replace with actual customer reviews. */
 
 const reviews = [
 
@@ -763,7 +703,7 @@ document.getElementById("reviewPrev").addEventListener("click", () => {
 renderReviewDots();
 
 
-/* AUTO REVIEW SLIDER */
+/* AUTOMATIC REVIEWS */
 
 setInterval(() => {
 
@@ -774,7 +714,7 @@ setInterval(() => {
 }, 6000);
 
 
-/* CLOSE SEARCH WITH ESC */
+/* ESCAPE KEY */
 
 document.addEventListener("keydown", (event) => {
 
@@ -795,7 +735,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 
-/* SMOOTH SCROLL */
+/* SMOOTH ANCHORS */
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
 
@@ -816,7 +756,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 
 
-/* INITIAL CART */
+/* START CART */
 
 updateCart();
 
