@@ -1,396 +1,356 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>AURWICK PERFUMES | Luxury Fragrances</title>
+    <title>AURWICK PERFUMES | Luxury Fragrances</title>
 
-  <meta name="description" content="Discover luxury fragrances at AURWICK. Explore premium oud, floral, fresh and signature fragrances.">
-  <meta name="theme-color" content="#080706">
+    <meta name="description" content="Discover luxury fragrances by AURWICK. Find your signature scent and experience elegance.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- PRELOADER -->
-  <div class="preloader" id="preloader">
-    <div class="loader-logo">A</div>
-    <div class="loader-brand">AURWICK</div>
-    <div class="loader-line"></div>
-    <p>THE ART OF FRAGRANCE</p>
-  </div>
-
-  <!-- PARTICLES -->
-  <canvas id="particles"></canvas>
-
-  <!-- HEADER -->
-  <header class="header" id="header">
-
-    <a href="#home" class="logo">
-      <span class="logo-symbol">A</span>
-      <span class="logo-text">AURWICK</span>
-    </a>
-
-    <nav class="nav" id="nav">
-      <a href="#home" class="nav-link active">Home</a>
-      <a href="#collection" class="nav-link">Collection</a>
-      <a href="#about" class="nav-link">Our Story</a>
-      <a href="#reviews" class="nav-link">Reviews</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </nav>
-
-    <div class="header-actions">
-
-      <button class="icon-btn" id="searchBtn" aria-label="Search">
-        <svg viewBox="0 0 24 24">
-          <circle cx="10.8" cy="10.8" r="7"></circle>
-          <path d="m16 16 5 5"></path>
-        </svg>
-      </button>
-
-      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Shopping cart">
-        <svg viewBox="0 0 24 24">
-          <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 1.9-1.5L22 7H5"></path>
-          <circle cx="9" cy="20" r="1.5"></circle>
-          <circle cx="18" cy="20" r="1.5"></circle>
-        </svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-
-      <button class="menu-btn" id="menuBtn" aria-label="Menu">
-        <span></span>
-        <span></span>
-      </button>
-
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">A</div>
+        <div class="loader-name">AURWICK</div>
+        <div class="loader-line"></div>
     </div>
 
-  </header>
+    <!-- PARTICLES -->
+    <div class="particles" id="particles"></div>
 
+    <!-- HEADER -->
+    <header class="header" id="header">
 
-  <!-- SEARCH PANEL -->
-  <div class="search-panel" id="searchPanel">
-    <div class="search-inner">
-      <input type="text" id="searchInput" placeholder="Search your signature scent...">
-      <button id="closeSearch" class="close-btn">✕</button>
-    </div>
-  </div>
-
-
-  <!-- CART DRAWER -->
-  <div class="cart-overlay" id="cartOverlay"></div>
-
-  <aside class="cart-drawer" id="cartDrawer">
-
-    <div class="cart-header">
-      <h2>Your Bag <span id="cartHeadingCount">(0)</span></h2>
-      <button class="close-btn" id="closeCart">✕</button>
-    </div>
-
-    <div class="cart-items" id="cartItems">
-      <div class="empty-cart">
-        <div class="empty-cart-icon">✧</div>
-        <p>Your fragrance journey begins here.</p>
-      </div>
-    </div>
-
-    <div class="cart-footer">
-      <div class="cart-total">
-        <span>Total</span>
-        <strong id="cartTotal">₹0</strong>
-      </div>
-
-      <button class="gold-btn checkout-btn" id="checkoutBtn">
-        ORDER ON WHATSAPP <span>↗</span>
-      </button>
-
-      <p class="cart-note">Secure shopping · Premium fragrances</p>
-    </div>
-
-  </aside>
-
-
-  <!-- HERO SECTION -->
-  <main>
-
-    <section class="hero" id="home">
-
-      <div class="hero-bg"></div>
-      <div class="hero-vignette"></div>
-
-      <div class="hero-content reveal">
-
-        <div class="eyebrow">
-          <span></span>
-          PREMIUM FRAGRANCES
-          <span></span>
-        </div>
-
-        <h1>
-          AURWICK
-          <span class="hero-subtitle">Where Every Scent<br> Tells a Story</span>
-        </h1>
-
-        <p class="hero-description">
-          Discover the richness of Arabian-inspired fragrances.
-          Explore captivating scents crafted to express elegance,
-          confidence and timeless sophistication.
-        </p>
-
-        <a href="#collection" class="gold-btn hero-btn">
-          EXPLORE COLLECTION <span>↗</span>
+        <a href="#home" class="brand">
+            <span class="brand-symbol">A</span>
+            <span class="brand-name">AURWICK</span>
         </a>
 
-        <div class="hero-bottom-features">
+        <nav class="nav" id="nav">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#collection" class="nav-link">Collection</a>
+            <a href="#story" class="nav-link">Our Story</a>
+            <a href="#reviews" class="nav-link">Reviews</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
 
-          <div class="feature">
-            <div class="feature-icon">◇</div>
-            <span>Premium<br>Quality</span>
-          </div>
+        <div class="header-actions">
 
-          <div class="feature">
-            <div class="feature-icon">∞</div>
-            <span>Long Lasting<br>Fragrance</span>
-          </div>
+            <button class="icon-btn" id="searchBtn" aria-label="Search">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10.8" cy="10.8" r="7.2"></circle>
+                    <path d="M16 16l5 5"></path>
+                </svg>
+            </button>
 
-          <div class="feature">
-            <div class="feature-icon">♧</div>
-            <span>Delivery<br>Pan India</span>
-          </div>
+            <button class="icon-btn cart-btn" id="cartBtn" aria-label="Shopping cart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 3h2l2.5 13h12L21 7H5"></path>
+                    <circle cx="9" cy="20" r="1.4"></circle>
+                    <circle cx="18" cy="20" r="1.4"></circle>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
 
-          <div class="feature">
-            <div class="feature-icon">♛</div>
-            <span>Luxury<br>Experience</span>
-          </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+            </button>
 
         </div>
 
-      </div>
+    </header>
 
-      <div class="hero-product">
 
-        <div class="hero-product-glow"></div>
+    <!-- SEARCH PANEL -->
+    <div class="search-panel" id="searchPanel">
 
-        <img
-          src="https://images.unsplash.com/photo-1594035910387-fea47794261?auto=format&fit=crop&w=1000&q=90"
-          alt="Luxury perfume bottle"
-          class="hero-bottle"
-        >
+        <button class="search-close" id="searchClose">×</button>
 
-        <div class="floating-badge">
-          <div class="badge-circle">
-            <span class="badge-icon">◷</span>
-            <span>YOUR</span>
-            <strong>SIGNATURE</strong>
-            <span>SCENT</span>
-          </div>
+        <div class="search-inner">
+            <p>DISCOVER YOUR SIGNATURE</p>
+            <input id="searchInput" type="text" placeholder="Search fragrances...">
+            <button id="searchSubmit" class="gold-btn">SEARCH ↗</button>
         </div>
 
-      </div>
+    </div>
 
-      <div class="hero-scroll">
-        <span>SCROLL TO DISCOVER</span>
-        <div class="scroll-line"></div>
-      </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-bg"></div>
+
+        <div class="hero-content reveal">
+
+            <div class="eyebrow">
+                <span></span>
+                PREMIUM FRAGRANCES
+                <span></span>
+            </div>
+
+            <h1 class="hero-title">
+                AURWICK
+            </h1>
+
+            <h2 class="hero-subtitle">
+                Where Every Scent<br>
+                Tells a Story
+            </h2>
+
+            <p class="hero-description">
+                Discover the richness of Arabian-inspired fragrances.
+                Explore captivating scents crafted to express elegance,
+                confidence and timeless sophistication.
+            </p>
+
+            <a href="#collection" class="gold-btn hero-btn">
+                EXPLORE COLLECTION <span>↗</span>
+            </a>
+
+            <div class="hero-features">
+
+                <div class="feature">
+                    <span class="feature-icon">◇</span>
+                    <span>Premium<br>Quality</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">∞</span>
+                    <span>Long Lasting<br>Fragrance</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">♧</span>
+                    <span>Delivery<br>Pan India</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">♛</span>
+                    <span>Luxury<br>Experience</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTLE -->
+        <div class="hero-visual">
+
+            <div class="gold-orbit orbit-one"></div>
+            <div class="gold-orbit orbit-two"></div>
+
+            <div class="bottle-glow"></div>
+
+            <img
+                src="images/aurwick-bottle.png"
+                alt="AURWICK Signature Golden Perfume"
+                class="hero-bottle"
+            >
+
+            <div class="bottle-label">
+                <span>YOUR</span>
+                <span>SIGNATURE</span>
+                <span>SCENT</span>
+                <div class="label-star">✦</div>
+            </div>
+
+            <div class="floating-text floating-one">
+                <span>✦</span> LUXURY
+            </div>
+
+            <div class="floating-text floating-two">
+                ELEGANCE
+            </div>
+
+        </div>
+
+
+        <div class="scroll-indicator">
+            <span>SCROLL TO DISCOVER</span>
+            <div class="scroll-line"></div>
+        </div>
 
     </section>
-
-
-    <!-- MARQUEE -->
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>✦ THE ART OF LUXURY</span>
-        <span>✦ DISCOVER YOUR SIGNATURE</span>
-        <span>✦ SCENTS THAT STAY</span>
-        <span>✦ THE ART OF LUXURY</span>
-        <span>✦ DISCOVER YOUR SIGNATURE</span>
-        <span>✦ SCENTS THAT STAY</span>
-      </div>
-    </div>
 
 
     <!-- COLLECTION -->
     <section class="collection section" id="collection">
 
-      <div class="section-heading reveal">
+        <div class="section-heading reveal">
 
-        <div class="eyebrow">
-          <span></span> THE COLLECTION <span></span>
+            <div class="eyebrow">
+                <span></span> OUR COLLECTION <span></span>
+            </div>
+
+            <h2>Find Your Signature Fragrance</h2>
+
+            <p>Every fragrance has a personality. Discover yours.</p>
+
         </div>
 
-        <h2>Our <span>Scent</span> Universe</h2>
+        <div class="product-grid" id="productGrid"></div>
 
-        <p>Find the fragrance that speaks your soul.</p>
-
-      </div>
-
-      <div class="collection-filters reveal">
-
-        <button class="filter-btn active" data-filter="all">All Fragrances</button>
-        <button class="filter-btn" data-filter="oud">Oud</button>
-        <button class="filter-btn" data-filter="floral">Floral</button>
-        <button class="filter-btn" data-filter="fresh">Fresh</button>
-        <button class="filter-btn" data-filter="women">For Her</button>
-        <button class="filter-btn" data-filter="men">For Him</button>
-
-      </div>
-
-      <div class="product-grid" id="productGrid">
-
-        <!-- PRODUCTS ARE CREATED BY JAVASCRIPT -->
-
-      </div>
-
-      <div class="collection-bottom reveal">
-        <p>Crafted to leave an unforgettable impression.</p>
-      </div>
+        <div class="collection-bottom reveal">
+            <a href="#contact" class="outline-btn">DISCOVER MORE ↗</a>
+        </div>
 
     </section>
 
 
-    <!-- SIGNATURE SCENT -->
-    <section class="signature section">
+    <!-- STORY -->
+    <section class="story section" id="story">
 
-      <div class="signature-image reveal-left">
-        <img
-          src="https://images.unsplash.com/photo-1615639080162-c8c6b1a4b6e8?auto=format&fit=crop&w=1200&q=85"
-          alt="Signature fragrance"
-        >
+        <div class="story-background"></div>
 
-        <div class="signature-image-frame"></div>
+        <div class="story-image reveal">
 
-        <span class="image-caption">THE ART OF PERFUMERY</span>
-      </div>
+            <div class="story-image-frame">
 
-      <div class="signature-content reveal-right">
+                <img
+                    src="images/aurwick-bottle.png"
+                    alt="Aurwick Luxury Fragrance"
+                    class="story-bottle"
+                >
 
-        <div class="eyebrow">
-          <span></span> A MOMENT OF LUXURY
-        </div>
+                <div class="story-image-glow"></div>
 
-        <h2>More than a fragrance.<br><em>A feeling.</em></h2>
-
-        <p>
-          Some moments fade. Some memories stay forever.
-          AURWICK brings you fragrances that become a part
-          of your identity — sophisticated, unforgettable,
-          and uniquely yours.
-        </p>
-
-        <div class="signature-points">
-
-          <div>
-            <span class="point-number">01</span>
-            <span>Beautifully Crafted Fragrances</span>
-          </div>
-
-          <div>
-            <span class="point-number">02</span>
-            <span>Elegant & Distinctive Scents</span>
-          </div>
-
-          <div>
-            <span class="point-number">03</span>
-            <span>Made for Every Occasion</span>
-          </div>
+            </div>
 
         </div>
 
-        <a href="#collection" class="text-link">
-          DISCOVER YOUR SCENT <span>→</span>
-        </a>
+        <div class="story-content reveal">
 
-      </div>
+            <div class="eyebrow">
+                <span></span> THE ART OF FRAGRANCE
+            </div>
+
+            <h2>
+                Luxury is not<br>
+                just a fragrance.<br>
+                <em>It's a feeling.</em>
+            </h2>
+
+            <p>
+                At AURWICK, we believe fragrance is more than a scent.
+                It is a memory, a mood and a statement that stays with you.
+            </p>
+
+            <p>
+                From rich woody notes to refreshing freshness,
+                discover fragrances made for every moment
+                and every personality.
+            </p>
+
+            <div class="story-points">
+
+                <div>
+                    <span>01</span>
+                    <p>Elegant fragrances</p>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <p>Premium experience</p>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <p>Your signature identity</p>
+                </div>
+
+            </div>
+
+            <a href="#collection" class="gold-btn">
+                EXPLORE OUR SCENTS ↗
+            </a>
+
+        </div>
 
     </section>
 
 
-    <!-- WHY AURWICK -->
-    <section class="why section" id="about">
+    <!-- BENEFITS -->
+    <section class="benefits">
 
-      <div class="why-background"></div>
-
-      <div class="section-heading reveal">
-
-        <div class="eyebrow">
-          <span></span> THE AURWICK EXPERIENCE <span></span>
+        <div class="benefit reveal">
+            <div class="benefit-icon">✧</div>
+            <h3>Premium Quality</h3>
+            <p>Crafted for an elegant fragrance experience.</p>
         </div>
 
-        <h2>Why <span>AURWICK?</span></h2>
-
-        <p>Luxury is not just what you wear. It is what people remember.</p>
-
-      </div>
-
-      <div class="why-grid">
-
-        <div class="why-card reveal">
-          <div class="why-icon">✧</div>
-          <h3>Premium Quality</h3>
-          <p>Carefully selected fragrance compositions for a luxurious experience.</p>
+        <div class="benefit reveal">
+            <div class="benefit-icon">∞</div>
+            <h3>Lasting Impression</h3>
+            <p>Fragrances that leave a memorable presence.</p>
         </div>
 
-        <div class="why-card reveal">
-          <div class="why-icon">∞</div>
-          <h3>Lasting Impression</h3>
-          <p>Scents designed to make your presence memorable.</p>
+        <div class="benefit reveal">
+            <div class="benefit-icon">♧</div>
+            <h3>Pan India Delivery</h3>
+            <p>Your favourite scents delivered to your door.</p>
         </div>
 
-        <div class="why-card reveal">
-          <div class="why-icon">♛</div>
-          <h3>Luxury Aesthetic</h3>
-          <p>Every detail inspired by elegance, beauty and sophistication.</p>
+        <div class="benefit reveal">
+            <div class="benefit-icon">♛</div>
+            <h3>Luxury Experience</h3>
+            <p>Discover elegance in every detail.</p>
         </div>
-
-        <div class="why-card reveal">
-          <div class="why-icon">♡</div>
-          <h3>Every Mood</h3>
-          <p>From bold and mysterious to fresh, soft and captivating.</p>
-        </div>
-
-      </div>
 
     </section>
 
 
-    <!-- TESTIMONIALS -->
+    <!-- REVIEWS -->
     <section class="reviews section" id="reviews">
 
-      <div class="reviews-top">
-
         <div class="section-heading reveal">
-          <div class="eyebrow"><span></span> REAL EXPERIENCES <span></span></div>
-          <h2>Words of <span>Love</span></h2>
-          <p>Every fragrance leaves a story.</p>
+
+            <div class="eyebrow">
+                <span></span> CUSTOMER LOVE <span></span>
+            </div>
+
+            <h2>Words That Stay</h2>
+
+            <p>Experiences inspired by fragrance.</p>
+
         </div>
 
-        <div class="review-rating reveal">
-          <div class="stars">★★★★★</div>
-          <strong>5.0</strong>
-          <span>Customer Experience</span>
+        <div class="review-container reveal">
+
+            <button class="review-arrow" id="reviewPrev">‹</button>
+
+            <div class="review-card" id="reviewCard">
+
+                <div class="review-stars">★★★★★</div>
+
+                <p class="review-text" id="reviewText">
+                    Absolutely amazing fragrance.
+                    Long lasting and premium feel.
+                </p>
+
+                <h4 id="reviewName">Fragrance Lover</h4>
+
+                <span class="review-caption">AURWICK EXPERIENCE</span>
+
+            </div>
+
+            <button class="review-arrow" id="reviewNext">›</button>
+
         </div>
 
-      </div>
-
-      <div class="review-slider reveal">
-
-        <button class="slider-arrow" id="prevReview">←</button>
-
-        <div class="review-content" id="reviewContent">
-          <!-- REVIEW SLIDES CREATED BY JS -->
-        </div>
-
-        <button class="slider-arrow" id="nextReview">→</button>
-
-      </div>
-
-      <div class="review-dots" id="reviewDots"></div>
+        <div class="review-dots" id="reviewDots"></div>
 
     </section>
 
@@ -398,103 +358,139 @@
     <!-- CTA -->
     <section class="cta">
 
-      <div class="cta-bg"></div>
+        <div class="cta-glow"></div>
 
-      <div class="cta-content reveal">
+        <div class="cta-content reveal">
 
-        <div class="eyebrow">
-          <span></span> YOUR NEXT SIGNATURE <span></span>
+            <p>THE ART OF BEING UNFORGETTABLE</p>
+
+            <h2>Elevate Your Everyday</h2>
+
+            <h3>Shop Your Favourite Fragrance Today</h3>
+
+            <a href="#collection" class="dark-btn">
+                SHOP NOW ↗
+            </a>
+
         </div>
-
-        <h2>Elevate Your <em>Everyday.</em></h2>
-
-        <p>Make every moment unforgettable.</p>
-
-        <a href="#collection" class="gold-btn">
-          SHOP YOUR FAVOURITE <span>↗</span>
-        </a>
-
-      </div>
 
     </section>
 
-  </main>
+
+    <!-- CONTACT -->
+    <footer class="footer" id="contact">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="brand footer-logo">
+                    <span class="brand-symbol">A</span>
+                    <span class="brand-name">AURWICK</span>
+                </a>
+
+                <p>
+                    Where every scent<br>
+                    tells a story.
+                </p>
+
+            </div>
 
 
-  <!-- FOOTER -->
-  <footer class="footer" id="contact">
+            <div class="footer-contact">
 
-    <div class="footer-main">
+                <h3>CONTACT</h3>
 
-      <div class="footer-brand">
+                <a href="tel:+919220240306">
+                    ☎ +91 9220240306
+                </a>
 
-        <a href="#home" class="logo footer-logo">
-          <span class="logo-symbol">A</span>
-          <span class="logo-text">AURWICK</span>
-        </a>
+                <a href="mailto:aurwickperfumes@gmail.com">
+                    ✉ aurwickperfumes@gmail.com
+                </a>
 
-        <p>
-          Where every scent tells a story.
-          Discover the art of luxury fragrances.
-        </p>
+            </div>
 
-      </div>
 
-      <div class="footer-column">
-        <h3>Explore</h3>
-        <a href="#home">Home</a>
-        <a href="#collection">Our Collection</a>
-        <a href="#about">Our Story</a>
-        <a href="#reviews">Reviews</a>
-      </div>
+            <div class="footer-links">
 
-      <div class="footer-column">
-        <h3>Customer Care</h3>
-        <a href="#" class="footer-placeholder">Shipping & Delivery</a>
-        <a href="#" class="footer-placeholder">Returns & Refunds</a>
-        <a href="#" class="footer-placeholder">Privacy Policy</a>
-        <a href="#" class="footer-placeholder">Terms & Conditions</a>
-      </div>
+                <h3>EXPLORE</h3>
 
-      <div class="footer-column footer-contact">
-        <h3>Connect With Us</h3>
+                <a href="#home">Home</a>
+                <a href="#collection">Collection</a>
+                <a href="#story">Our Story</a>
+                <a href="#reviews">Reviews</a>
 
-        <a href="#" id="whatsappLink" target="_blank">
-          <span>◈</span> WhatsApp
-        </a>
+            </div>
 
-        <a href="#" id="instagramLink" target="_blank">
-          <span>◎</span> Instagram
-        </a>
 
-        <a href="mailto:aurwickperfumes@gmail.com">
-          <span>✉</span> Email Us
-        </a>
+            <div class="footer-social">
 
-      </div>
+                <h3>FOLLOW US</h3>
+
+                <a href="#" aria-label="Instagram">◎</a>
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="YouTube">▶</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 AURWICK PERFUMES. ALL RIGHTS RESERVED.</p>
+
+            <p>CRAFTED WITH ELEGANCE ✦</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart-drawer">
+
+            <div class="cart-header">
+                <h2>Your Collection</h2>
+                <button id="cartClose">×</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Your collection is empty.</p>
+            </div>
+
+            <div class="cart-footer">
+
+                <div class="cart-total">
+                    <span>Total</span>
+                    <strong id="cartTotal">₹0</strong>
+                </div>
+
+                <button class="gold-btn checkout-btn" id="checkoutBtn">
+                    ORDER ON WHATSAPP ↗
+                </button>
+
+            </div>
+
+        </div>
 
     </div>
 
-    <div class="footer-bottom">
 
-      <span>© 2026 AURWICK PERFUMES. ALL RIGHTS RESERVED.</span>
-
-      <span class="footer-made">CRAFTED WITH <span>♥</span></span>
-
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        Added to your collection ✦
     </div>
 
-  </footer>
+
+    <!-- BACK TO TOP -->
+    <button id="backTop" class="back-top">↑</button>
 
 
-  <!-- BACK TO TOP -->
-  <button class="back-top" id="backTop">↑</button>
-
-
-  <!-- TOAST -->
-  <div class="toast" id="toast">Added to your bag ✦</div>
-
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

@@ -1,876 +1,822 @@
-/* =========================================
-   AURWICK PERFUMES
-   WEBSITE INTERACTIONS
-========================================= */
 
-/* ---------- CONFIGURATION ---------- */
-
-// WhatsApp number: country code + number, without + or spaces
-const WHATSAPP_NUMBER = "919220240306";
-
-// Instagram profile - replace with your real Instagram URL
-const INSTAGRAM_URL = "https://www.instagram.com/";
-
-// Demo product prices - edit these when your prices are final
+/* ==========================================
+   AURWICK PERFUMES — WEBSITE JAVASCRIPT
+========================================== */
 
 
-/* ---------- PRODUCTS ---------- */
+/* LOADER */
 
-const products = [
-  {
-    id: 1,
-    name: "White Oud",
-    category: "oud",
-    tags: ["oud", "men"],
-    description: "Deep oud. Pure elegance. A bold signature.",
-    price: 499,
-    oldPrice: 799,
-    tag: "BESTSELLER",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 2,
-    name: "Mix Fruits",
-    category: "fresh",
-    tags: ["fresh", "women"],
-    description: "A vibrant blend of juicy fruity notes.",
-    price: 399,
-    oldPrice: 699,
-    tag: "FRESH",
-    image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 3,
-    name: "Jaanat Firdous",
-    category: "floral",
-    tags: ["floral", "women"],
-    description: "Soft florals. A heavenly fragrance.",
-    price: 499,
-    oldPrice: 799,
-    tag: "SIGNATURE",
-    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 4,
-    name: "Magnet",
-    category: "oud",
-    tags: ["oud", "men"],
-    description: "Magnetic allure with a luxurious character.",
-    price: 499,
-    oldPrice: 799,
-    tag: "POPULAR",
-    image: "https://images.unsplash.com/photo-1615639080162-c8c6b1a4b6e8?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 5,
-    name: "Drift X Male",
-    category: "fresh",
-    tags: ["fresh", "men"],
-    description: "Bold, dynamic and effortlessly confident.",
-    price: 499,
-    oldPrice: 799,
-    tag: "FOR HIM",
-    image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 6,
-    name: "La French Top Women",
-    category: "floral",
-    tags: ["floral", "women"],
-    description: "French-inspired elegance and femininity.",
-    price: 499,
-    oldPrice: 799,
-    tag: "FOR HER",
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 7,
-    name: "Tag Her",
-    category: "floral",
-    tags: ["floral", "women"],
-    description: "Elegant charm with a captivating trail.",
-    price: 499,
-    oldPrice: 799,
-    tag: "NEW",
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 8,
-    name: "Senoritaa Women",
-    category: "floral",
-    tags: ["floral", "women"],
-    description: "Classy, graceful and unforgettable.",
-    price: 499,
-    oldPrice: 799,
-    tag: "FOR HER",
-    image: "https://images.unsplash.com/photo-1592842232655-e4d3e9b7a2d4?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 9,
-    name: "Purple Oud",
-    category: "oud",
-    tags: ["oud", "men", "women"],
-    description: "Royal sophistication with a mysterious aura.",
-    price: 599,
-    oldPrice: 899,
-    tag: "LUXURY",
-    image: "https://images.unsplash.com/photo-1585389402725-5d6b6b6e6e6e?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    id: 10,
-    name: "Blue Sports",
-    category: "fresh",
-    tags: ["fresh", "men"],
-    description: "Fresh energy for your everyday adventure.",
-    price: 399,
-    oldPrice: 699,
-    tag: "SPORT",
-    image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=85"
-  }
-];
+window.addEventListener("load", () => {
 
+    const loader = document.getElementById("loader");
 
-/* ---------- REVIEWS ---------- */
-
-// Demo review content. Replace with genuine customer feedback.
-
-const reviews = [
-  {
-    quote: "A fragrance that feels luxurious from the very first moment. Absolutely beautiful.",
-    author: "AURWICK CUSTOMER"
-  },
-  {
-    quote: "The fragrance is elegant, beautiful and perfect for everyday wear.",
-    author: "AURWICK CUSTOMER"
-  },
-  {
-    quote: "Loved the fragrance and the premium feel. Definitely exploring more scents.",
-    author: "AURWICK CUSTOMER"
-  },
-  {
-    quote: "A beautiful fragrance experience. The scent really makes you feel special.",
-    author: "AURWICK CUSTOMER"
-  }
-];
-
-
-/* ---------- ELEMENTS ---------- */
-
-const productGrid = document.getElementById("productGrid");
-
-const cartBtn = document.getElementById("cartBtn");
-const cartDrawer = document.getElementById("cartDrawer");
-const cartOverlay = document.getElementById("cartOverlay");
-const closeCart = document.getElementById("closeCart");
-
-const cartCount = document.getElementById("cartCount");
-const cartHeadingCount = document.getElementById("cartHeadingCount");
-const cartItems = document.getElementById("cartItems");
-const cartTotal = document.getElementById("cartTotal");
-
-const searchBtn = document.getElementById("searchBtn");
-const searchPanel = document.getElementById("searchPanel");
-const searchInput = document.getElementById("searchInput");
-const closeSearch = document.getElementById("closeSearch");
-
-const menuBtn = document.getElementById("menuBtn");
-const nav = document.getElementById("nav");
-
-const toast = document.getElementById("toast");
-
-let cart = JSON.parse(localStorage.getItem("aurwickCart")) || [];
-let activeFilter = "all";
-
-
-/* ---------- PRICE FORMAT ---------- */
-
-function formatPrice(price) {
-  return "₹" + Number(price).toLocaleString("en-IN");
-}
-
-
-/* ---------- RENDER PRODUCTS ---------- */
-
-function renderProducts(list = products) {
-
-  if (!list.length) {
-    productGrid.innerHTML = `
-      <div class="no-products">
-        <h3>No fragrances found</h3>
-        <p>Try searching for a different scent.</p>
-      </div>
-    `;
-    return;
-  }
-
-  productGrid.innerHTML = list.map((product, index) => {
-
-    return `
-      <article class="product-card reveal visible"
-        style="--delay:${index * 0.06}s">
-
-        <div class="product-image">
-
-          <img
-            src="${product.image}"
-            alt="${product.name}"
-            loading="lazy"
-          >
-
-          <span class="product-tag">${product.tag}</span>
-
-          <div class="product-quick-add">
-            <button
-              class="quick-add-btn"
-              onclick="addToCart(${product.id})"
-            >
-              ADD TO BAG +
-            </button>
-          </div>
-
-        </div>
-
-        <div class="product-info">
-
-          <span class="product-category">
-            ${product.category}
-          </span>
-
-          <h3 class="product-name">
-            ${product.name}
-          </h3>
-
-          <p class="product-description">
-            ${product.description}
-          </p>
-
-          <div class="product-bottom">
-
-            <div class="product-price">
-              ${formatPrice(product.price)}
-              <del>${formatPrice(product.oldPrice)}</del>
-            </div>
-
-            <button
-              class="product-add"
-              aria-label="Add ${product.name} to bag"
-              onclick="addToCart(${product.id})"
-            >
-              +
-            </button>
-
-          </div>
-
-        </div>
-
-      </article>
-    `;
-
-  }).join("");
-
-}
-
-
-/* ---------- FILTER PRODUCTS ---------- */
-
-const filterButtons = document.querySelectorAll(".filter-btn");
-
-filterButtons.forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    filterButtons.forEach(btn => btn.classList.remove("active"));
-
-    button.classList.add("active");
-
-    activeFilter = button.dataset.filter;
-
-    const filteredProducts = activeFilter === "all"
-      ? products
-      : products.filter(product => product.tags.includes(activeFilter));
-
-    renderProducts(filteredProducts);
-
-  });
+    setTimeout(() => {
+        loader.classList.add("hide");
+    }, 900);
 
 });
 
 
-/* ---------- SEARCH ---------- */
-
-searchBtn.addEventListener("click", () => {
-
-  searchPanel.classList.toggle("open");
-
-  if (searchPanel.classList.contains("open")) {
-    setTimeout(() => searchInput.focus(), 300);
-  }
-
-});
-
-closeSearch.addEventListener("click", () => {
-
-  searchPanel.classList.remove("open");
-  searchInput.value = "";
-
-  renderProducts(products);
-
-});
-
-searchInput.addEventListener("input", () => {
-
-  const query = searchInput.value.toLowerCase().trim();
-
-  const results = products.filter(product => {
-
-    return (
-      product.name.toLowerCase().includes(query) ||
-      product.category.toLowerCase().includes(query) ||
-      product.description.toLowerCase().includes(query) ||
-      product.tags.some(tag => tag.includes(query))
-    );
-
-  });
-
-  renderProducts(results);
-
-  document.getElementById("collection").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
-});
-
-
-/* ---------- ADD TO CART ---------- */
-
-function addToCart(id) {
-
-  const product = products.find(item => item.id === id);
-
-  if (!product) return;
-
-  const existing = cart.find(item => item.id === id);
-
-  if (existing) {
-    existing.quantity++;
-  } else {
-    cart.push({
-      ...product,
-      quantity: 1
-    });
-  }
-
-  saveCart();
-
-  showToast(`${product.name} added to your bag ✦`);
-
-  // Small cart button animation
-  cartBtn.animate(
-    [
-      { transform: "scale(1)" },
-      { transform: "scale(1.25)" },
-      { transform: "scale(1)" }
-    ],
-    {
-      duration: 350,
-      easing: "ease-out"
-    }
-  );
-
-}
-
-
-/* ---------- REMOVE ITEM ---------- */
-
-function removeFromCart(id) {
-
-  cart = cart.filter(item => item.id !== id);
-
-  saveCart();
-
-}
-
-
-/* ---------- QUANTITY ---------- */
-
-function changeQuantity(id, amount) {
-
-  const item = cart.find(item => item.id === id);
-
-  if (!item) return;
-
-  item.quantity += amount;
-
-  if (item.quantity <= 0) {
-    removeFromCart(id);
-    return;
-  }
-
-  saveCart();
-
-}
-
-
-/* ---------- SAVE CART ---------- */
-
-function saveCart() {
-
-  localStorage.setItem("aurwickCart", JSON.stringify(cart));
-
-  renderCart();
-
-}
-
-
-/* ---------- RENDER CART ---------- */
-
-function renderCart() {
-
-  const totalQuantity = cart.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
-
-  const totalPrice = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-
-  cartCount.textContent = totalQuantity;
-  cartHeadingCount.textContent = `(${totalQuantity})`;
-  cartTotal.textContent = formatPrice(totalPrice);
-
-  if (cart.length === 0) {
-
-    cartItems.innerHTML = `
-      <div class="empty-cart">
-        <div class="empty-cart-icon">✧</div>
-        <p>Your fragrance journey begins here.</p>
-      </div>
-    `;
-
-    return;
-  }
-
-  cartItems.innerHTML = cart.map(item => {
-
-    return `
-      <div class="cart-item">
-
-        <img src="${item.image}" alt="${item.name}">
-
-        <div class="cart-item-info">
-
-          <h3>${item.name}</h3>
-
-          <p>${formatPrice(item.price)}</p>
-
-          <div class="quantity-controls">
-
-            <button onclick="changeQuantity(${item.id}, -1)">−</button>
-
-            <span>${item.quantity}</span>
-
-            <button onclick="changeQuantity(${item.id}, 1)">+</button>
-
-          </div>
-
-          <button
-            class="remove-item"
-            onclick="removeFromCart(${item.id})"
-          >
-            REMOVE
-          </button>
-
-        </div>
-
-      </div>
-    `;
-
-  }).join("");
-
-}
-
-
-/* ---------- OPEN / CLOSE CART ---------- */
-
-function openCart() {
-
-  cartDrawer.classList.add("open");
-  cartOverlay.classList.add("open");
-  document.body.classList.add("no-scroll");
-
-}
-
-function closeCartDrawer() {
-
-  cartDrawer.classList.remove("open");
-  cartOverlay.classList.remove("open");
-  document.body.classList.remove("no-scroll");
-
-}
-
-cartBtn.addEventListener("click", openCart);
-closeCart.addEventListener("click", closeCartDrawer);
-cartOverlay.addEventListener("click", closeCartDrawer);
-
-
-/* ---------- WHATSAPP CHECKOUT ---------- */
-
-document.getElementById("checkoutBtn").addEventListener("click", () => {
-
-  if (cart.length === 0) {
-
-    showToast("Your bag is empty!");
-
-    return;
-  }
-
-  let message = "✨ *AURWICK PERFUMES - NEW ORDER* ✨\n\n";
-
-  message += "*Order Details:*\n\n";
-
-  cart.forEach(item => {
-
-    message += `• ${item.name}\n`;
-    message += `  Quantity: ${item.quantity}\n`;
-    message += `  Price: ${formatPrice(item.price * item.quantity)}\n\n`;
-
-  });
-
-  const total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-
-  message += `*TOTAL: ${formatPrice(total)}*\n\n`;
-  message += "Please confirm my order. Thank you!";
-
-  const url =
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-  window.open(url, "_blank");
-
-});
-
-
-/* ---------- TOAST ---------- */
-
-let toastTimer;
-
-function showToast(message) {
-
-  toast.textContent = message;
-
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
-
-}
-
-
-/* ---------- MOBILE MENU ---------- */
-
-menuBtn.addEventListener("click", () => {
-
-  menuBtn.classList.toggle("active");
-  nav.classList.toggle("open");
-
-});
-
-document.querySelectorAll(".nav-link").forEach(link => {
-
-  link.addEventListener("click", () => {
-
-    nav.classList.remove("open");
-    menuBtn.classList.remove("active");
-
-  });
-
-});
-
-
-/* ---------- HEADER SCROLL ---------- */
+/* HEADER SCROLL */
 
 const header = document.getElementById("header");
 const backTop = document.getElementById("backTop");
 
 window.addEventListener("scroll", () => {
 
-  if (window.scrollY > 80) {
+    if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
 
-    header.classList.add("scrolled");
-    backTop.classList.add("show");
+    if (window.scrollY > 500) {
+        backTop.classList.add("show");
+    } else {
+        backTop.classList.remove("show");
+    }
 
-  } else {
-
-    header.classList.remove("scrolled");
-    backTop.classList.remove("show");
-
-  }
-
-});
+}, { passive: true });
 
 
-/* ---------- BACK TO TOP ---------- */
+/* BACK TO TOP */
 
 backTop.addEventListener("click", () => {
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
 });
 
 
-/* ---------- SCROLL REVEAL ---------- */
+/* MOBILE MENU */
 
-const revealObserver = new IntersectionObserver((entries) => {
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
 
-  entries.forEach(entry => {
+menuBtn.addEventListener("click", () => {
 
-    if (entry.isIntersecting) {
+    nav.classList.toggle("open");
+    document.body.classList.toggle("menu-open");
 
-      entry.target.classList.add("visible");
-
-      revealObserver.unobserve(entry.target);
-
-    }
-
-  });
-
-}, {
-  threshold: 0.12
 });
 
-function observeReveals() {
+document.querySelectorAll(".nav-link").forEach(link => {
 
-  document.querySelectorAll(
-    ".reveal, .reveal-left, .reveal-right"
-  ).forEach(element => {
+    link.addEventListener("click", () => {
 
-    revealObserver.observe(element);
-
-  });
-
-}
-
-observeReveals();
-
-
-/* ---------- REVIEW SLIDER ---------- */
-
-let currentReview = 0;
-
-const reviewContent = document.getElementById("reviewContent");
-const reviewDots = document.getElementById("reviewDots");
-
-function renderReview() {
-
-  const review = reviews[currentReview];
-
-  reviewContent.innerHTML = `
-    <div class="review-slide">
-
-      <div class="stars">★★★★★</div>
-
-      <p class="review-quote">
-        “${review.quote}”
-      </p>
-
-      <div class="review-author">
-        — ${review.author}
-      </div>
-
-    </div>
-  `;
-
-  reviewDots.innerHTML = reviews.map((_, index) => {
-
-    return `
-      <button
-        class="review-dot ${index === currentReview ? "active" : ""}"
-        data-index="${index}"
-        aria-label="Review ${index + 1}"
-      ></button>
-    `;
-
-  }).join("");
-
-  document.querySelectorAll(".review-dot").forEach(dot => {
-
-    dot.addEventListener("click", () => {
-
-      currentReview = Number(dot.dataset.index);
-
-      renderReview();
+        nav.classList.remove("open");
+        document.body.classList.remove("menu-open");
 
     });
 
-  });
+});
+
+
+/* ACTIVE NAV LINK */
+
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+/* GOLD PARTICLES */
+
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        (8 + Math.random() * 15) + "s";
+
+    particle.style.animationDelay =
+        (Math.random() * 12) + "s";
+
+    particle.style.opacity =
+        Math.random() * 0.4;
+
+    particleContainer.appendChild(particle);
 
 }
 
-document.getElementById("nextReview").addEventListener("click", () => {
 
-  currentReview = (currentReview + 1) % reviews.length;
+/* BOTTLE SCROLL PARALLAX */
 
-  renderReview();
+const signatureBottle = document.querySelector(".hero-bottle");
+
+let bottleScrollTicking = false;
+
+function updateBottleParallax() {
+
+    if (!signatureBottle) return;
+
+    const scrollY = window.scrollY;
+
+    const movement = Math.max(
+        -70,
+        Math.min(70, scrollY * -0.12)
+    );
+
+    const rotation = Math.max(
+        -4,
+        Math.min(4, scrollY * 0.006)
+    );
+
+    signatureBottle.style.setProperty(
+        "--bottle-scroll",
+        `${movement}px`
+    );
+
+    signatureBottle.style.setProperty(
+        "--bottle-rotation",
+        `${rotation}deg`
+    );
+
+    bottleScrollTicking = false;
+
+}
+
+window.addEventListener("scroll", () => {
+
+    if (!bottleScrollTicking) {
+
+        requestAnimationFrame(updateBottleParallax);
+
+        bottleScrollTicking = true;
+
+    }
+
+}, { passive: true });
+
+updateBottleParallax();
+
+
+/* PRODUCT DATA */
+
+/*
+   NOTE:
+   Product prices below are sample prices.
+   Replace these with your actual prices before launch.
+*/
+
+const products = [
+
+    {
+        name: "White Oud",
+        description: "Pure Elegance",
+        category: "WOODY",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "Mix Fruits",
+        description: "Fruity Freshness",
+        category: "FRUITY",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "Jaanat Firdaous",
+        description: "Divine Fragrance",
+        category: "FLORAL",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "Magnet",
+        description: "Magnetic Allure",
+        category: "MYSTERY",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "Drift X Male",
+        description: "Bold & Dynamic",
+        category: "FRESH",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "La French Top Women",
+        description: "French Luxury",
+        category: "FEMININE",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "Tag Her",
+        description: "Elegant Charm",
+        category: "FEMININE",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "Senoritaa Women",
+        description: "Classy & Graceful",
+        category: "FLORAL",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "Purple Oud",
+        description: "Royal Sophistication",
+        category: "OUD",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    },
+
+    {
+        name: "Blue Sports",
+        description: "Fresh Energy",
+        category: "SPORTS",
+        price: 499,
+        image: "images/aurwick-bottle.png"
+    }
+
+];
+
+
+/* RENDER PRODUCTS */
+
+const productGrid = document.getElementById("productGrid");
+
+function renderProducts(list = products) {
+
+    productGrid.innerHTML = "";
+
+    list.forEach((product, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "product-card reveal visible";
+
+        card.style.setProperty(
+            "--delay",
+            `${index * 0.06}s`
+        );
+
+        card.innerHTML = `
+
+            <div class="product-image">
+
+                <span class="product-number">
+                    0${index + 1}
+                </span>
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    ${product.category}
+                </div>
+
+                <h3>${product.name}</h3>
+
+                <p>${product.description}</p>
+
+                <div class="product-price">
+                    ₹${product.price}
+                </div>
+
+                <div class="product-actions">
+
+                    <button
+                        class="add-cart"
+                        data-index="${index}"
+                    >
+                        ADD TO CART +
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        productGrid.appendChild(card);
+
+    });
+
+}
+
+renderProducts();
+
+
+/* CART */
+
+let cart = [];
+
+const cartCount = document.getElementById("cartCount");
+const cartOverlay = document.getElementById("cartOverlay");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+
+
+/* ADD TO CART */
+
+productGrid.addEventListener("click", (event) => {
+
+    const button = event.target.closest(".add-cart");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.index);
+
+    const product = products[index];
+
+    cart.push(product);
+
+    updateCart();
+
+    showToast(product.name + " added to your collection ✦");
 
 });
 
-document.getElementById("prevReview").addEventListener("click", () => {
 
-  currentReview =
-    (currentReview - 1 + reviews.length) % reviews.length;
+/* UPDATE CART */
 
-  renderReview();
+function updateCart() {
+
+    cartCount.textContent = cart.length;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+            <p class="empty-cart">
+                Your collection is empty.
+            </p>
+        `;
+
+    }
+
+    let total = 0;
+
+    cart.forEach((product, index) => {
+
+        total += product.price;
+
+        const item = document.createElement("div");
+
+        item.className = "cart-item";
+
+        item.innerHTML = `
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+            >
+
+            <div class="cart-item-info">
+
+                <h3>${product.name}</h3>
+
+                <p>₹${product.price}</p>
+
+            </div>
+
+            <button
+                class="cart-remove"
+                data-remove="${index}"
+                aria-label="Remove item"
+            >
+                ×
+            </button>
+
+        `;
+
+        cartItems.appendChild(item);
+
+    });
+
+    cartTotal.textContent = "₹" + total;
+
+}
+
+
+/* REMOVE FROM CART */
+
+cartItems.addEventListener("click", (event) => {
+
+    const button = event.target.closest(".cart-remove");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.remove);
+
+    cart.splice(index, 1);
+
+    updateCart();
 
 });
 
-// Auto-slide reviews
+
+/* OPEN CART */
+
+document.getElementById("cartBtn").addEventListener("click", () => {
+
+    cartOverlay.classList.add("open");
+    document.body.classList.add("cart-open");
+
+});
+
+
+/* CLOSE CART */
+
+document.getElementById("cartClose").addEventListener("click", closeCart);
+
+cartOverlay.addEventListener("click", (event) => {
+
+    if (event.target === cartOverlay) {
+        closeCart();
+    }
+
+});
+
+function closeCart() {
+
+    cartOverlay.classList.remove("open");
+    document.body.classList.remove("cart-open");
+
+}
+
+
+/* WHATSAPP CHECKOUT */
+
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+
+    if (cart.length === 0) {
+
+        showToast("Your collection is empty!");
+
+        return;
+
+    }
+
+    const phone = "919220240306";
+
+    let message = "Hello AURWICK PERFUMES! I would like to order:\n\n";
+
+    cart.forEach(product => {
+
+        message +=
+            "• " +
+            product.name +
+            " - ₹" +
+            product.price +
+            "\n";
+
+    });
+
+    const total = cart.reduce((sum, product) => {
+        return sum + product.price;
+    }, 0);
+
+    message += "\nTotal: ₹" + total;
+
+    message += "\n\nPlease share order details.";
+
+    const whatsappURL =
+        "https://wa.me/" +
+        phone +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+
+/* TOAST */
+
+const toast = document.getElementById("toast");
+
+let toastTimer;
+
+function showToast(message) {
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2500);
+
+}
+
+
+/* SEARCH */
+
+const searchBtn = document.getElementById("searchBtn");
+const searchPanel = document.getElementById("searchPanel");
+const searchClose = document.getElementById("searchClose");
+const searchInput = document.getElementById("searchInput");
+const searchSubmit = document.getElementById("searchSubmit");
+
+
+searchBtn.addEventListener("click", () => {
+
+    searchPanel.classList.add("open");
+
+    setTimeout(() => {
+        searchInput.focus();
+    }, 300);
+
+});
+
+
+searchClose.addEventListener("click", () => {
+
+    searchPanel.classList.remove("open");
+
+});
+
+
+function performSearch() {
+
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (!query) {
+
+        renderProducts();
+
+        searchPanel.classList.remove("open");
+
+        document.getElementById("collection").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        return;
+
+    }
+
+    const filtered = products.filter(product => {
+
+        return (
+            product.name.toLowerCase().includes(query) ||
+            product.description.toLowerCase().includes(query) ||
+            product.category.toLowerCase().includes(query)
+        );
+
+    });
+
+    renderProducts(filtered);
+
+    searchPanel.classList.remove("open");
+
+    document.getElementById("collection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    if (filtered.length === 0) {
+
+        showToast("No fragrance found. Try another search.");
+
+    }
+
+}
+
+
+searchSubmit.addEventListener("click", performSearch);
+
+searchInput.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter") {
+        performSearch();
+    }
+
+});
+
+
+/* REVIEWS SLIDER */
+
+/*
+   These are sample placeholder testimonials.
+   Replace them with genuine customer reviews.
+*/
+
+const reviews = [
+
+    {
+        text: "Discover a fragrance that makes every moment feel special.",
+        name: "The AURWICK Experience"
+    },
+
+    {
+        text: "Elegance is a scent that stays in your memory.",
+        name: "Your Signature Scent"
+    },
+
+    {
+        text: "A fragrance is the finishing touch to your personality.",
+        name: "Luxury Fragrance Collection"
+    }
+
+];
+
+
+let reviewIndex = 0;
+
+const reviewText = document.getElementById("reviewText");
+const reviewName = document.getElementById("reviewName");
+const reviewDots = document.getElementById("reviewDots");
+
+
+function renderReviewDots() {
+
+    reviewDots.innerHTML = "";
+
+    reviews.forEach((review, index) => {
+
+        const dot = document.createElement("span");
+
+        dot.className =
+            "review-dot" +
+            (index === reviewIndex ? " active" : "");
+
+        dot.addEventListener("click", () => {
+
+            reviewIndex = index;
+
+            updateReview();
+
+        });
+
+        reviewDots.appendChild(dot);
+
+    });
+
+}
+
+
+function updateReview() {
+
+    reviewText.textContent = reviews[reviewIndex].text;
+
+    reviewName.textContent = reviews[reviewIndex].name;
+
+    renderReviewDots();
+
+}
+
+
+document.getElementById("reviewNext").addEventListener("click", () => {
+
+    reviewIndex = (reviewIndex + 1) % reviews.length;
+
+    updateReview();
+
+});
+
+
+document.getElementById("reviewPrev").addEventListener("click", () => {
+
+    reviewIndex =
+        (reviewIndex - 1 + reviews.length) % reviews.length;
+
+    updateReview();
+
+});
+
+
+renderReviewDots();
+
+
+/* AUTO REVIEW SLIDER */
+
 setInterval(() => {
 
-  currentReview = (currentReview + 1) % reviews.length;
+    reviewIndex = (reviewIndex + 1) % reviews.length;
 
-  renderReview();
+    updateReview();
 
 }, 6000);
 
 
-/* ---------- INSTAGRAM / WHATSAPP ---------- */
+/* CLOSE SEARCH WITH ESC */
 
-document.getElementById("instagramLink").href = INSTAGRAM_URL;
+document.addEventListener("keydown", (event) => {
 
-document.getElementById("whatsappLink").href =
-  `https://wa.me/${WHATSAPP_NUMBER}`;
+    if (event.key === "Escape") {
 
+        searchPanel.classList.remove("open");
 
-/* ---------- PARTICLES ---------- */
+        cartOverlay.classList.remove("open");
 
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
+        nav.classList.remove("open");
 
-let particles = [];
-let particleAnimation;
+        document.body.classList.remove("menu-open");
 
-function resizeCanvas() {
+        document.body.classList.remove("cart-open");
 
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  createParticles();
-
-}
-
-function createParticles() {
-
-  particles = [];
-
-  const count = Math.min(
-    Math.floor(window.innerWidth / 10),
-    110
-  );
-
-  for (let i = 0; i < count; i++) {
-
-    particles.push({
-
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-
-      size: Math.random() * 2 + 0.4,
-
-      speedY: Math.random() * 0.35 + 0.1,
-      speedX: (Math.random() - 0.5) * 0.25,
-
-      opacity: Math.random() * 0.5 + 0.1,
-
-      phase: Math.random() * Math.PI * 2
-
-    });
-
-  }
-
-}
-
-function animateParticles() {
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  particles.forEach(particle => {
-
-    particle.y -= particle.speedY;
-    particle.x += particle.speedX;
-
-    particle.phase += 0.02;
-
-    if (particle.y < -10) {
-      particle.y = canvas.height + 10;
     }
-
-    if (particle.x < -10) {
-      particle.x = canvas.width + 10;
-    }
-
-    if (particle.x > canvas.width + 10) {
-      particle.x = -10;
-    }
-
-    const opacity =
-      particle.opacity * (0.6 + Math.sin(particle.phase) * 0.4);
-
-    ctx.beginPath();
-
-    ctx.arc(
-      particle.x,
-      particle.y,
-      particle.size,
-      0,
-      Math.PI * 2
-    );
-
-    ctx.fillStyle = `rgba(226, 180, 86, ${opacity})`;
-
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = "#c99a38";
-
-    ctx.fill();
-
-  });
-
-  particleAnimation = requestAnimationFrame(animateParticles);
-
-}
-
-window.addEventListener("resize", resizeCanvas);
-
-
-/* ---------- PRELOADER ---------- */
-
-window.addEventListener("load", () => {
-
-  setTimeout(() => {
-
-    document.getElementById("preloader").classList.add("hide");
-
-  }, 1200);
 
 });
 
 
-/* ---------- INITIALIZE ---------- */
+/* SMOOTH SCROLL */
 
-renderProducts();
-renderCart();
-renderReview();
-resizeCanvas();
-animateParticles();
+document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-console.log("✨ AURWICK PERFUMES website loaded successfully!");
+    link.addEventListener("click", function(event) {
+
+        const target = document.querySelector(this.getAttribute("href"));
+
+        if (!target) return;
+
+        event.preventDefault();
+
+        target.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+
+/* INITIAL CART */
+
+updateCart();
+
