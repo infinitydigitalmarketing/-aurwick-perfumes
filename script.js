@@ -1,4 +1,4 @@
-﻿
+
 /* ============================================
    AURWICK PERFUMES â€” WEBSITE FUNCTIONS
 ============================================ */
@@ -188,7 +188,7 @@ const products = [
         name: "White Oud",
         description: "Pure Elegance",
         category: "WOODY",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -196,7 +196,7 @@ const products = [
         name: "Mix Fruits",
         description: "Fruity Freshness",
         category: "FRUITY",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -204,7 +204,7 @@ const products = [
         name: "Jaanat Firdaous",
         description: "Divine Fragrance",
         category: "FLORAL",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -212,7 +212,7 @@ const products = [
         name: "Magnet",
         description: "Magnetic Allure",
         category: "MYSTERY",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -220,7 +220,7 @@ const products = [
         name: "Drift X Male",
         description: "Bold & Dynamic",
         category: "FRESH",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -228,7 +228,7 @@ const products = [
         name: "La French Top Women",
         description: "French Luxury",
         category: "FEMININE",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -236,7 +236,7 @@ const products = [
         name: "Tag Her",
         description: "Elegant Charm",
         category: "FEMININE",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -244,7 +244,7 @@ const products = [
         name: "Senoritaa Women",
         description: "Classy & Graceful",
         category: "FLORAL",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -252,7 +252,7 @@ const products = [
         name: "Purple Oud",
         description: "Royal Sophistication",
         category: "OUD",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     },
 
@@ -260,7 +260,7 @@ const products = [
         name: "Blue Sports",
         description: "Fresh Energy",
         category: "SPORTS",
-        price: 499,
+        price: 949,
         image: "Images/aurwick-bottle.png"
     }
 
@@ -310,14 +310,14 @@ function renderProducts(list = products) {
                 <p>${product.description}</p>
 
                 <div class="product-price">
-                    â‚¹${product.price}
+                    \u20B9${product.price}
                 </div>
 
                 <button
                     class="add-cart"
                     data-index="${originalIndex}"
                 >
-                    ADD TO COLLECTION +
+                    ADD TO COLLECTION &#43;
                 </button>
 
             </div>
@@ -404,7 +404,7 @@ function updateCart() {
 
                 <h3>${product.name}</h3>
 
-                <p>â‚¹${product.price}</p>
+                <p>\u20B9${product.price}</p>
 
             </div>
 
@@ -421,7 +421,7 @@ function updateCart() {
 
     });
 
-    cartTotal.textContent = "â‚¹" + total;
+    cartTotal.textContent = "\u20B9" + total;
 
 }
 
@@ -495,7 +495,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
         message +=
             "â€¢ " +
             product.name +
-            " - â‚¹" +
+            " - \u20B9" +
             product.price +
             "\n";
 
@@ -505,7 +505,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
         return sum + product.price;
     }, 0);
 
-    message += "\nTotal: â‚¹" + total;
+    message += "\nTotal: \u20B9" + total;
 
     message += "\n\nPlease share order details.";
 
