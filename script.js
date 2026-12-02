@@ -1,6 +1,6 @@
-
+﻿
 /* ============================================
-   AURWICK PERFUMES — WEBSITE FUNCTIONS
+   AURWICK PERFUMES â€” WEBSITE FUNCTIONS
 ============================================ */
 
 
@@ -189,7 +189,7 @@ const products = [
         description: "Pure Elegance",
         category: "WOODY",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -197,7 +197,7 @@ const products = [
         description: "Fruity Freshness",
         category: "FRUITY",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -205,7 +205,7 @@ const products = [
         description: "Divine Fragrance",
         category: "FLORAL",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -213,7 +213,7 @@ const products = [
         description: "Magnetic Allure",
         category: "MYSTERY",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -221,7 +221,7 @@ const products = [
         description: "Bold & Dynamic",
         category: "FRESH",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -229,7 +229,7 @@ const products = [
         description: "French Luxury",
         category: "FEMININE",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -237,7 +237,7 @@ const products = [
         description: "Elegant Charm",
         category: "FEMININE",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -245,7 +245,7 @@ const products = [
         description: "Classy & Graceful",
         category: "FLORAL",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -253,7 +253,7 @@ const products = [
         description: "Royal Sophistication",
         category: "OUD",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     },
 
     {
@@ -261,7 +261,7 @@ const products = [
         description: "Fresh Energy",
         category: "SPORTS",
         price: 499,
-        image: "images/aurwick-bottle.png"
+        image: "Images/aurwick-bottle.png"
     }
 
 ];
@@ -310,7 +310,7 @@ function renderProducts(list = products) {
                 <p>${product.description}</p>
 
                 <div class="product-price">
-                    ₹${product.price}
+                    â‚¹${product.price}
                 </div>
 
                 <button
@@ -360,7 +360,7 @@ productGrid.addEventListener("click", (event) => {
 
     updateCart();
 
-    showToast(product.name + " added to your collection ✦");
+    showToast(product.name + " added to your collection âœ¦");
 
 });
 
@@ -404,7 +404,7 @@ function updateCart() {
 
                 <h3>${product.name}</h3>
 
-                <p>₹${product.price}</p>
+                <p>â‚¹${product.price}</p>
 
             </div>
 
@@ -412,7 +412,7 @@ function updateCart() {
                 class="cart-remove"
                 data-remove="${index}"
             >
-                ×
+                Ã—
             </button>
 
         `;
@@ -421,7 +421,7 @@ function updateCart() {
 
     });
 
-    cartTotal.textContent = "₹" + total;
+    cartTotal.textContent = "â‚¹" + total;
 
 }
 
@@ -493,9 +493,9 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
     cart.forEach(product => {
 
         message +=
-            "• " +
+            "â€¢ " +
             product.name +
-            " - ₹" +
+            " - â‚¹" +
             product.price +
             "\n";
 
@@ -505,7 +505,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
         return sum + product.price;
     }, 0);
 
-    message += "\nTotal: ₹" + total;
+    message += "\nTotal: â‚¹" + total;
 
     message += "\n\nPlease share order details.";
 
@@ -614,7 +614,7 @@ searchInput.addEventListener("keydown", (event) => {
 
 /* REVIEWS SLIDER */
 
-/* Placeholder content — replace with actual customer reviews. */
+/* Placeholder content â€” replace with actual customer reviews. */
 
 const reviews = [
 
@@ -759,4 +759,5 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 /* START CART */
 
 updateCart();
+
 
