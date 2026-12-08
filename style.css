@@ -11,6 +11,7 @@
     --black-soft: #11100d;
     --white: #f6f0e7;
     --muted: #a49b8d;
+
     --serif: "Cormorant Garamond", serif;
     --sans: "Montserrat", sans-serif;
 }
@@ -137,12 +138,15 @@ img {
         transform: translateY(0) translateX(0);
         opacity: 0;
     }
+
     10% {
         opacity: .7;
     }
+
     90% {
         opacity: .4;
     }
+
     100% {
         transform: translateY(-110vh) translateX(60px);
         opacity: 0;
@@ -540,6 +544,7 @@ img {
     0%, 100% {
         margin-top: 0;
     }
+
     50% {
         margin-top: -18px;
     }
@@ -1064,162 +1069,67 @@ img {
 }
 
 
-/* ============================================
-   FOOTER — AURWICK LUXURY SIGNATURE DESIGN
-============================================ */
+/* FOOTER */
 
 .footer {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 82px 7% 26px;
-    background:
-        radial-gradient(ellipse at 12% 12%, rgba(214, 166, 56, .10), transparent 34%),
-        radial-gradient(ellipse at 88% 85%, rgba(214, 166, 56, .07), transparent 38%),
-        linear-gradient(135deg, #0d0a06 0%, #050403 52%, #100c06 100%);
-    border-top: 1px solid rgba(214, 166, 56, .32);
-}
-
-.footer::before {
-    content: "A";
-    position: absolute;
-    z-index: -1;
-    right: 6%;
-    top: -105px;
-    color: rgba(214, 166, 56, .035);
-    font-family: var(--serif);
-    font-size: clamp(260px, 34vw, 440px);
-    line-height: 1;
-    pointer-events: none;
-    user-select: none;
-}
-
-.footer::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 7%;
-    width: 115px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-    box-shadow: 0 0 18px rgba(214, 166, 56, .38);
+    padding: 65px 7% 25px;
+    background: #050403;
 }
 
 .footer-main {
-    position: relative;
-    z-index: 1;
     display: grid;
-    grid-template-columns: 1.35fr 1fr 1fr 1fr;
-    gap: 38px;
-    padding-bottom: 62px;
-}
-
-.footer-main > div {
-    min-width: 0;
-    position: relative;
-}
-
-.footer-main > div:not(:first-child) {
-    border-left: 1px solid rgba(214, 166, 56, .16);
-    padding-left: 30px;
-}
-
-.footer-brand .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 45px;
 }
 
 .footer-brand .brand-symbol {
-    font-size: 54px;
-    color: var(--gold-light);
-    text-shadow: 0 0 24px rgba(214, 166, 56, .22);
+    font-size: 45px;
 }
 
 .footer-brand .brand-name {
-    font-size: 23px;
-    letter-spacing: 5px;
-    color: var(--gold-light);
+    font-size: 20px;
 }
 
 .footer-brand p {
-    color: #b7a78c;
+    color: #928778;
     font-family: var(--serif);
-    font-size: 17px;
     font-style: italic;
-    line-height: 1.8;
     margin-top: 20px;
+    line-height: 1.7;
 }
 
 .footer-main h3 {
-    position: relative;
-    display: inline-block;
-    color: var(--gold-light);
+    color: var(--gold);
     font-size: 9px;
     letter-spacing: 3px;
-    margin-bottom: 23px;
-    padding-bottom: 12px;
-}
-
-.footer-main h3::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 28px;
-    height: 1px;
-    background: var(--gold);
-    transition: width .35s ease;
-}
-
-.footer-main > div:hover h3::after {
-    width: 100%;
+    margin-bottom: 25px;
 }
 
 .footer-contact a,
 .footer-links a,
 .footer-social a {
     display: block;
-    width: fit-content;
-    max-width: 100%;
     color: #b9ad9b;
     font-size: 10px;
-    line-height: 1.8;
-    letter-spacing: .4px;
-    margin: 13px 0;
-    overflow-wrap: anywhere;
-    transition: color .3s ease, transform .3s ease;
+    margin: 15px 0;
+    transition: .3s;
 }
 
 .footer-contact a:hover,
 .footer-links a:hover,
 .footer-social a:hover {
     color: var(--gold-light);
-    transform: translateX(5px);
-}
-
-.footer-social a {
-    letter-spacing: 1px;
 }
 
 .footer-bottom {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid rgba(214, 166, 56, .23);
+    border-top: 1px solid rgba(214, 166, 56, .2);
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 18px;
     padding-top: 22px;
-    color: #827765;
+    color: #736a5e;
     font-size: 8px;
-    letter-spacing: 1.25px;
-    line-height: 1.8;
-}
-
-.footer-bottom p:last-child {
-    color: var(--gold);
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
 
@@ -1664,49 +1574,14 @@ img {
         flex-shrink: 0;
     }
 
-    /* PREMIUM FOOTER — TABLET & MOBILE */
-
-    .footer {
-        padding: 65px 5% 25px;
-    }
-
     .footer-main {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 35px 22px;
-        padding-bottom: 42px;
-    }
-
-    .footer-main > div:not(:first-child) {
-        padding-left: 18px;
-    }
-
-    .footer-brand .brand-symbol {
-        font-size: 46px;
-    }
-
-    .footer-brand .brand-name {
-        font-size: 19px;
-        letter-spacing: 3px;
-    }
-
-    .footer-brand p {
-        font-size: 16px;
-    }
-
-    .footer-main h3 {
-        font-size: 9px;
-        margin-bottom: 18px;
-    }
-
-    .footer-contact a,
-    .footer-links a,
-    .footer-social a {
-        font-size: 9px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
     }
 
     .footer-bottom {
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
         text-align: center;
     }
 
@@ -1740,42 +1615,8 @@ img {
         font-size: 12px;
     }
 
-    /* FOOTER — SMALL MOBILE */
-
     .footer-main {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px 14px;
-    }
-
-    .footer-main > div:not(:first-child) {
-        padding-left: 12px;
-    }
-
-    .footer-brand .brand {
-        gap: 7px;
-    }
-
-    .footer-brand .brand-symbol {
-        font-size: 40px;
-    }
-
-    .footer-brand .brand-name {
-        font-size: 16px;
-        letter-spacing: 2px;
-    }
-
-    .footer-brand p {
-        font-size: 15px;
-    }
-
-    .footer-main h3 {
-        letter-spacing: 2px;
-    }
-
-    .footer-contact a,
-    .footer-links a,
-    .footer-social a {
-        font-size: 8px;
+        grid-template-columns: 1fr;
     }
 
 }
@@ -1796,9 +1637,7 @@ img {
 
 }
 
-
 /* REMOVE YOUR SIGNATURE SCENT CIRCLE */
-
 .floating-label,
 .floating-label .label-circle {
     display: none !important;
