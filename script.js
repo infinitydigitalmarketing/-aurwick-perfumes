@@ -1,6 +1,6 @@
 
 /* ============================================
-   AURWICK PERFUMES â€” WEBSITE FUNCTIONS
+   AURWICK PERFUMES — WEBSITE FUNCTIONS
 ============================================ */
 
 
@@ -189,7 +189,7 @@ const products = [
         description: "Pure Elegance",
         category: "WOODY",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -197,7 +197,7 @@ const products = [
         description: "Fruity Freshness",
         category: "FRUITY",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -205,7 +205,7 @@ const products = [
         description: "Divine Fragrance",
         category: "FLORAL",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -213,7 +213,7 @@ const products = [
         description: "Magnetic Allure",
         category: "MYSTERY",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -221,7 +221,7 @@ const products = [
         description: "Bold & Dynamic",
         category: "FRESH",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -229,7 +229,7 @@ const products = [
         description: "French Luxury",
         category: "FEMININE",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -237,7 +237,7 @@ const products = [
         description: "Elegant Charm",
         category: "FEMININE",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -245,7 +245,7 @@ const products = [
         description: "Classy & Graceful",
         category: "FLORAL",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -253,7 +253,7 @@ const products = [
         description: "Royal Sophistication",
         category: "OUD",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     },
 
     {
@@ -261,7 +261,7 @@ const products = [
         description: "Fresh Energy",
         category: "SPORTS",
         price: 949,
-        image: "Images/aurwick-bottle.png"
+        image: "images/aurwick-bottle.png"
     }
 
 ];
@@ -360,7 +360,7 @@ productGrid.addEventListener("click", (event) => {
 
     updateCart();
 
-    showToast(product.name + " added to your collection âœ¦");
+    showToast(product.name + " added to your collection ✦");
 
 });
 
@@ -412,7 +412,7 @@ function updateCart() {
                 class="cart-remove"
                 data-remove="${index}"
             >
-                Ã—
+                ×
             </button>
 
         `;
@@ -493,7 +493,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
     cart.forEach(product => {
 
         message +=
-            "â€¢ " +
+            "• " +
             product.name +
             " - \u20B9" +
             product.price +
@@ -614,7 +614,7 @@ searchInput.addEventListener("keydown", (event) => {
 
 /* REVIEWS SLIDER */
 
-/* Placeholder content â€” replace with actual customer reviews. */
+/* Placeholder content — replace with actual customer reviews. */
 
 const reviews = [
 
