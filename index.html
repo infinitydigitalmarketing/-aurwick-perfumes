@@ -146,7 +146,7 @@
                 </div>
             </div>
 
-            <!-- YOUR BOTTLE IMAGE -->
+            <!-- CINEMATIC ANIMATED BOTTLE -->
             <div class="hero-visual">
 
                 <div class="hero-glow"></div>
@@ -154,11 +154,36 @@
                 <div class="bottle-ring ring-one"></div>
                 <div class="bottle-ring ring-two"></div>
 
-                <div class="hero-bottle">
+                <div class="hero-bottle" id="heroBottle" aria-label="Aurwick luxury perfume bottle">
+
+                    <!-- BOTTLE BODY -->
                     <img
-                        src="Images/aurwick-bottle.png"
+                        class="hero-bottle-body"
+                        src="Images/aurwick-bottle-body.png"
                         alt="Aurwick Luxury Perfume Bottle"
+                        draggable="false"
                     >
+
+                    <!-- SEPARATE OPENING CAP -->
+                    <img
+                        class="hero-bottle-cap"
+                        src="Images/aurwick-bottle-cap.png"
+                        alt=""
+                        aria-hidden="true"
+                        draggable="false"
+                    >
+
+                </div>
+
+                <!-- PERFUME SPRAY - LEFT SIDE -->
+                <div class="hero-spray" aria-hidden="true">
+
+                    <div class="spray-cloud"></div>
+
+                    <div class="spray-core"></div>
+
+                    <div class="spray-particles" id="sprayParticles"></div>
+
                 </div>
 
                 <div class="floating-label">
@@ -180,49 +205,6 @@
             <span></span>
         </div>
 
-    </section>
-
-    <!-- SCROLL-CONTROLLED AURWICK EXPERIENCE -->
-    <section
-        id="scroll-experience"
-        class="scroll-experience"
-        aria-label="AURWICK perfume cap opening and fragrance spray animation"
-    >
-
-        <div class="scroll-experience-sticky">
-
-            <video
-                id="aurwickScrollVideo"
-                class="scroll-experience-video"
-                src="videos/aurwick-scroll-spray.mp4"
-                muted
-                playsinline
-                preload="auto"
-                disablepictureinpicture
-                aria-label="AURWICK perfume bottle opening and spraying fragrance"
-            ></video>
-
-            <div class="scroll-experience-vignette"></div>
-
-            <div class="scroll-experience-caption">
-                <span class="scroll-experience-kicker">
-                    THE AURWICK EXPERIENCE
-                </span>
-
-                <span class="scroll-experience-title">
-                    A moment. <em>Unforgettable.</em>
-                </span>
-            </div>
-
-            <div class="scroll-experience-progress">
-                <span id="aurwickScrollProgress"></span>
-            </div>
-
-            <div class="scroll-experience-hint">
-                KEEP SCROLLING <span>↓</span>
-            </div>
-
-        </div>
     </section>
 
     <!-- COLLECTION -->

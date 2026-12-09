@@ -1,48 +1,46 @@
 
 /* ============================================
-   AURWICK PERFUMES — WEBSITE FUNCTIONS
+   AURWICK PERFUMES â€” WEBSITE FUNCTIONS
 ============================================ */
 
 
 /* LOADER */
 
 window.addEventListener("load", () => {
+
     const loader = document.getElementById("loader");
 
-    if (loader) {
-        setTimeout(() => {
-            loader.classList.add("hide");
-        }, 700);
-    }
+    setTimeout(() => {
+        loader.classList.add("hide");
+    }, 700);
+
 });
 
 
-/* HEADER SCROLL + BACK TO TOP */
+/* HEADER SCROLL */
 
 const header = document.getElementById("header");
 const backTop = document.getElementById("backTop");
 
 window.addEventListener("scroll", () => {
-    if (header) {
-        header.classList.toggle("scrolled", window.scrollY > 50);
-    }
 
-    if (backTop) {
-        backTop.classList.toggle("show", window.scrollY > 450);
-    }
+    header.classList.toggle("scrolled", window.scrollY > 50);
+
+    backTop.classList.toggle("show", window.scrollY > 450);
+
 }, { passive: true });
 
 
 /* BACK TO TOP */
 
-if (backTop) {
-    backTop.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+backTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
-}
+
+});
 
 
 /* MOBILE MENU */
@@ -50,18 +48,23 @@ if (backTop) {
 const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("nav");
 
-if (menuBtn && nav) {
-    menuBtn.addEventListener("click", () => {
-        nav.classList.toggle("open");
-        document.body.classList.toggle("menu-open");
-    });
-}
+menuBtn.addEventListener("click", () => {
+
+    nav.classList.toggle("open");
+    document.body.classList.toggle("menu-open");
+
+});
+
 
 document.querySelectorAll(".nav-link").forEach(link => {
+
     link.addEventListener("click", () => {
-        if (nav) nav.classList.remove("open");
+
+        nav.classList.remove("open");
         document.body.classList.remove("menu-open");
+
     });
+
 });
 
 
@@ -71,219 +74,187 @@ const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll(".nav-link");
 
 window.addEventListener("scroll", () => {
+
     let currentSection = "";
 
     sections.forEach(section => {
+
         if (window.scrollY >= section.offsetTop - 180) {
             currentSection = section.id;
         }
+
     });
 
     navLinks.forEach(link => {
+
         link.classList.remove("active");
 
         if (link.getAttribute("href") === "#" + currentSection) {
             link.classList.add("active");
         }
+
     });
-}, { passive: true });
+
+});
 
 
 /* SCROLL REVEAL */
 
 const revealElements = document.querySelectorAll(".reveal");
 
-if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.12
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
     });
 
-    revealElements.forEach(element => {
-        revealObserver.observe(element);
-    });
-} else {
-    revealElements.forEach(element => {
-        element.classList.add("visible");
-    });
-}
+}, {
+    threshold: 0.12
+});
+
+
+revealElements.forEach(element => {
+
+    revealObserver.observe(element);
+
+});
 
 
 /* PARTICLES */
 
 const particleContainer = document.getElementById("particles");
 
-if (particleContainer) {
-    for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 40; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        (8 + Math.random() * 15) + "s";
+
+    particle.style.animationDelay =
+        (Math.random() * 15) + "s";
+
+    particle.style.opacity =
+        (0.15 + Math.random() * 0.5);
+
+    particle.style.width =
+        (1 + Math.random() * 3) + "px";
+
+    particle.style.height =
+        particle.style.width;
+
+    particleContainer.appendChild(particle);
+
+}
+
+
+/* AURWICK CINEMATIC SCROLL SPRAY */
+
+const heroSection = document.querySelector(".hero");
+const heroBottle = document.getElementById("heroBottle");
+const heroCap = document.querySelector(".hero-bottle-cap");
+const heroSpray = document.querySelector(".hero-spray");
+const sprayParticles = document.getElementById("sprayParticles");
+
+const sprayParticleData = [];
+if (sprayParticles) {
+    for (let i = 0; i < 34; i++) {
         const particle = document.createElement("span");
+        particle.className = "spray-particle";
+        sprayParticles.appendChild(particle);
 
-        particle.className = "particle";
-        particle.style.left = Math.random() * 100 + "%";
-
-        particle.style.animationDuration =
-            (8 + Math.random() * 15) + "s";
-
-        particle.style.animationDelay =
-            (Math.random() * 15) + "s";
-
-        particle.style.opacity =
-            (0.15 + Math.random() * 0.5);
-
-        particle.style.width =
-            (1 + Math.random() * 3) + "px";
-
-        particle.style.height = particle.style.width;
-
-        particleContainer.appendChild(particle);
-    }
-}
-
-
-/* HERO BOTTLE PARALLAX */
-
-const heroBottle = document.querySelector(".hero-bottle");
-
-window.addEventListener("scroll", () => {
-    if (!heroBottle) return;
-
-    const scroll = window.scrollY;
-    const movement = Math.min(scroll * -0.10, 60);
-
-    heroBottle.style.setProperty(
-        "--bottle-scroll",
-        movement + "px"
-    );
-}, { passive: true });
-
-
-/* ============================================
-   SCROLL-CONTROLLED PERFUME VIDEO
-   Scroll down = video forward
-   Scroll up = video reverse
-   Stop scrolling = video stops
-============================================ */
-
-const scrollExperience = document.getElementById("scroll-experience");
-const scrollVideo = document.getElementById("aurwickScrollVideo");
-const scrollProgressBar = document.getElementById("aurwickScrollProgress");
-
-let videoFrameRequest = null;
-let videoMetadataReady = false;
-let lastVideoProgress = -1;
-
-if (scrollExperience && scrollVideo) {
-
-    // Video must be controlled only by scrolling.
-    scrollVideo.pause();
-    scrollVideo.muted = true;
-    scrollVideo.playsInline = true;
-
-    scrollVideo.addEventListener("loadedmetadata", () => {
-        videoMetadataReady = true;
-        updateScrollVideo();
-    });
-
-    scrollVideo.addEventListener("loadeddata", () => {
-        videoMetadataReady = true;
-        updateScrollVideo();
-    });
-
-    scrollVideo.addEventListener("error", () => {
-        console.warn(
-            "AURWICK scroll video could not load. Check videos/aurwick-scroll-spray.mp4"
-        );
-    });
-
-    function updateScrollVideo() {
-
-        if (!scrollExperience || !scrollVideo) return;
-
-        if (!videoMetadataReady || !Number.isFinite(scrollVideo.duration)) {
-            return;
-        }
-
-        const sectionRect = scrollExperience.getBoundingClientRect();
-
-        const scrollDistance =
-            scrollExperience.offsetHeight - window.innerHeight;
-
-        if (scrollDistance <= 0) return;
-
-        // Calculate scroll progress from 0 to 1.
-        const rawProgress = -sectionRect.top / scrollDistance;
-
-        const progress = Math.max(
-            0,
-            Math.min(1, rawProgress)
-        );
-
-        // Update the gold progress line.
-        if (scrollProgressBar) {
-            scrollProgressBar.style.width =
-                (progress * 100) + "%";
-        }
-
-        // Avoid unnecessary frame seeking.
-        if (Math.abs(progress - lastVideoProgress) < 0.001) {
-            return;
-        }
-
-        lastVideoProgress = progress;
-
-        // Map scroll progress to the video timeline.
-        const targetTime = Math.max(
-            0,
-            Math.min(
-                scrollVideo.duration - 0.04,
-                progress * scrollVideo.duration
-            )
-        );
-
-        // Pause normal playback so scrolling is the only controller.
-        if (!scrollVideo.paused) {
-            scrollVideo.pause();
-        }
-
-        // Seek to the exact frame represented by scroll position.
-        try {
-            scrollVideo.currentTime = targetTime;
-        } catch (error) {
-            console.warn("AURWICK video seek:", error);
-        }
-    }
-
-    function requestVideoUpdate() {
-        if (videoFrameRequest) return;
-
-        videoFrameRequest = requestAnimationFrame(() => {
-            videoFrameRequest = null;
-            updateScrollVideo();
+        const seed = i + 1;
+        sprayParticleData.push({
+            element: particle,
+            travel: 90 + ((seed * 47) % 410),
+            drift: (((seed * 31) % 150) - 75),
+            size: 1 + ((seed * 13) % 4),
+            phase: 0.35 + ((seed * 17) % 60) / 100
         });
-    }
 
-    window.addEventListener("scroll", requestVideoUpdate, {
-        passive: true
-    });
-
-    window.addEventListener("resize", requestVideoUpdate);
-
-    // Also initialize after metadata is available.
-    if (scrollVideo.readyState >= 1) {
-        videoMetadataReady = true;
-        updateScrollVideo();
+        particle.style.width = sprayParticleData[i].size + "px";
+        particle.style.height = sprayParticleData[i].size + "px";
+        particle.style.right = "0";
+        particle.style.top = (35 + ((seed * 19) % 30)) + "%";
     }
 }
 
+const clamp01 = value => Math.max(0, Math.min(1, value));
+const smoothStep = (start, end, value) => {
+    const t = clamp01((value - start) / (end - start));
+    return t * t * (3 - 2 * t);
+};
 
-/* ============================================
-   PRODUCT DATABASE
-============================================ */
+let sprayFrameQueued = false;
+
+function updateAurwickSpray() {
+    if (!heroSection || !heroCap || !heroSpray) return;
+
+    const maxScroll = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+    const progress = clamp01(
+        (window.scrollY - heroSection.offsetTop) / maxScroll
+    );
+
+    // The crystal cap lifts, stays open during the spray, then settles back.
+    const opening = smoothStep(0.08, 0.27, progress);
+    const closing = 1 - smoothStep(0.82, 0.99, progress);
+    const capAmount = opening * closing;
+
+    heroCap.style.setProperty("--cap-lift", (-126 * capAmount) + "px");
+    heroCap.style.setProperty("--cap-tilt", (-2.5 * capAmount) + "deg");
+
+    // The perfume mist travels from the nozzle toward the LEFT.
+    const sprayIn = smoothStep(0.28, 0.43, progress);
+    const sprayOut = 1 - smoothStep(0.79, 0.97, progress);
+    const sprayAmount = sprayIn * sprayOut;
+
+    heroSpray.style.setProperty("--spray-scale", sprayAmount.toFixed(3));
+    heroSpray.style.setProperty("--spray-opacity", Math.min(1, sprayAmount * 1.25).toFixed(3));
+
+    sprayParticleData.forEach((particle, index) => {
+        const life = clamp01(sprayAmount * (1.35 - particle.phase * 0.45));
+        const fade = Math.max(0, 1 - Math.abs(sprayAmount - particle.phase) * 1.7);
+        const x = particle.travel * life;
+        const y = particle.drift * life;
+
+        particle.element.style.transform =
+            `translate3d(${-x}px, ${y}px, 0) scale(${0.35 + life * 0.9})`;
+        particle.element.style.opacity =
+            (fade * sprayAmount * (0.45 + ((index % 4) * 0.12))).toFixed(3);
+    });
+
+    heroSection.style.setProperty("--hero-glow-boost", (sprayAmount * 0.24).toFixed(3));
+}
+
+function requestAurwickSprayUpdate() {
+    if (sprayFrameQueued) return;
+    sprayFrameQueued = true;
+
+    requestAnimationFrame(() => {
+        updateAurwickSpray();
+        sprayFrameQueued = false;
+    });
+}
+
+window.addEventListener("scroll", requestAurwickSprayUpdate, { passive: true });
+window.addEventListener("resize", requestAurwickSprayUpdate);
+window.addEventListener("load", requestAurwickSprayUpdate);
+requestAurwickSprayUpdate();
+
+
+/* PRODUCT DATABASE */
 
 const products = [
 
@@ -376,8 +347,6 @@ const productGrid = document.getElementById("productGrid");
 
 function renderProducts(list = products) {
 
-    if (!productGrid) return;
-
     productGrid.innerHTML = "";
 
     list.forEach(product => {
@@ -415,14 +384,14 @@ function renderProducts(list = products) {
                 <p>${product.description}</p>
 
                 <div class="product-price">
-                    ₹${product.price}
+                    \u20B9${product.price}
                 </div>
 
                 <button
                     class="add-cart"
                     data-index="${originalIndex}"
                 >
-                    ADD TO COLLECTION +
+                    ADD TO COLLECTION &#43;
                 </button>
 
             </div>
@@ -435,12 +404,11 @@ function renderProducts(list = products) {
 
 }
 
+
 renderProducts();
 
 
-/* ============================================
-   CART DATABASE
-============================================ */
+/* CART DATABASE */
 
 let cart = [];
 
@@ -452,35 +420,31 @@ const cartTotal = document.getElementById("cartTotal");
 
 /* ADD TO CART */
 
-if (productGrid) {
-    productGrid.addEventListener("click", (event) => {
+productGrid.addEventListener("click", (event) => {
 
-        const button = event.target.closest(".add-cart");
+    const button = event.target.closest(".add-cart");
 
-        if (!button) return;
+    if (!button) return;
 
-        const productIndex = Number(button.dataset.index);
-        const product = products[productIndex];
+    const productIndex = Number(button.dataset.index);
 
-        if (!product) return;
+    const product = products[productIndex];
 
-        cart.push(product);
+    cart.push(product);
 
-        updateCart();
+    updateCart();
 
-        showToast(product.name + " added to your collection ✦");
+    showToast(product.name + " added to your collection âœ¦");
 
-    });
-}
+});
 
 
 /* UPDATE CART */
 
 function updateCart() {
 
-    if (!cartCount || !cartItems || !cartTotal) return;
-
     cartCount.textContent = cart.length;
+
     cartItems.innerHTML = "";
 
     if (cart.length === 0) {
@@ -514,16 +478,15 @@ function updateCart() {
 
                 <h3>${product.name}</h3>
 
-                <p>₹${product.price}</p>
+                <p>\u20B9${product.price}</p>
 
             </div>
 
             <button
                 class="cart-remove"
                 data-remove="${index}"
-                aria-label="Remove ${product.name}"
             >
-                ×
+                Ã—
             </button>
 
         `;
@@ -532,68 +495,54 @@ function updateCart() {
 
     });
 
-    cartTotal.textContent = "₹" + total;
+    cartTotal.textContent = "\u20B9" + total;
 
 }
 
 
 /* REMOVE CART ITEM */
 
-if (cartItems) {
-    cartItems.addEventListener("click", (event) => {
+cartItems.addEventListener("click", (event) => {
 
-        const button = event.target.closest(".cart-remove");
+    const button = event.target.closest(".cart-remove");
 
-        if (!button) return;
+    if (!button) return;
 
-        const index = Number(button.dataset.remove);
+    const index = Number(button.dataset.remove);
 
-        cart.splice(index, 1);
+    cart.splice(index, 1);
 
-        updateCart();
+    updateCart();
 
-    });
-}
+});
 
 
 /* OPEN CART */
 
-const cartBtn = document.getElementById("cartBtn");
+document.getElementById("cartBtn").addEventListener("click", () => {
 
-if (cartBtn && cartOverlay) {
-    cartBtn.addEventListener("click", () => {
+    cartOverlay.classList.add("open");
+    document.body.classList.add("cart-open");
 
-        cartOverlay.classList.add("open");
-        document.body.classList.add("cart-open");
-
-    });
-}
+});
 
 
 /* CLOSE CART */
 
-const cartClose = document.getElementById("cartClose");
+document.getElementById("cartClose").addEventListener("click", closeCart);
 
-if (cartClose) {
-    cartClose.addEventListener("click", closeCart);
-}
+cartOverlay.addEventListener("click", (event) => {
 
-if (cartOverlay) {
-    cartOverlay.addEventListener("click", (event) => {
+    if (event.target === cartOverlay) {
+        closeCart();
+    }
 
-        if (event.target === cartOverlay) {
-            closeCart();
-        }
+});
 
-    });
-}
 
 function closeCart() {
 
-    if (cartOverlay) {
-        cartOverlay.classList.remove("open");
-    }
-
+    cartOverlay.classList.remove("open");
     document.body.classList.remove("cart-open");
 
 }
@@ -601,65 +550,57 @@ function closeCart() {
 
 /* WHATSAPP ORDER */
 
-const checkoutBtn = document.getElementById("checkoutBtn");
+document.getElementById("checkoutBtn").addEventListener("click", () => {
 
-if (checkoutBtn) {
-    checkoutBtn.addEventListener("click", () => {
+    if (cart.length === 0) {
 
-        if (cart.length === 0) {
+        showToast("Your collection is empty!");
 
-            showToast("Your collection is empty!");
+        return;
 
-            return;
+    }
 
-        }
+    const phone = "919220240306";
 
-        const phone = "919220240306";
+    let message = "Hello AURWICK PERFUMES! I would like to order:\n\n";
 
-        let message =
-            "Hello AURWICK PERFUMES! I would like to order:\n\n";
+    cart.forEach(product => {
 
-        cart.forEach(product => {
-
-            message +=
-                "• " +
-                product.name +
-                " - ₹" +
-                product.price +
-                "\n";
-
-        });
-
-        const total = cart.reduce((sum, product) => {
-            return sum + product.price;
-        }, 0);
-
-        message += "\nTotal: ₹" + total;
-        message += "\n\nPlease share order details.";
-
-        const whatsappURL =
-            "https://wa.me/" +
-            phone +
-            "?text=" +
-            encodeURIComponent(message);
-
-        window.open(whatsappURL, "_blank");
+        message +=
+            "â€¢ " +
+            product.name +
+            " - \u20B9" +
+            product.price +
+            "\n";
 
     });
-}
+
+    const total = cart.reduce((sum, product) => {
+        return sum + product.price;
+    }, 0);
+
+    message += "\nTotal: \u20B9" + total;
+
+    message += "\n\nPlease share order details.";
+
+    const whatsappURL =
+        "https://wa.me/" +
+        phone +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
 
 
-/* ============================================
-   TOAST MESSAGE
-============================================ */
+/* TOAST MESSAGE */
 
 const toast = document.getElementById("toast");
 
 let toastTimer;
 
 function showToast(message) {
-
-    if (!toast) return;
 
     toast.textContent = message;
 
@@ -668,15 +609,15 @@ function showToast(message) {
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
+
         toast.classList.remove("show");
+
     }, 2500);
 
 }
 
 
-/* ============================================
-   SEARCH
-============================================ */
+/* SEARCH */
 
 const searchBtn = document.getElementById("searchBtn");
 const searchPanel = document.getElementById("searchPanel");
@@ -685,29 +626,25 @@ const searchInput = document.getElementById("searchInput");
 const searchSubmit = document.getElementById("searchSubmit");
 
 
-if (searchBtn && searchPanel) {
-    searchBtn.addEventListener("click", () => {
+searchBtn.addEventListener("click", () => {
 
-        searchPanel.classList.add("open");
+    searchPanel.classList.add("open");
 
-        setTimeout(() => {
-            if (searchInput) searchInput.focus();
-        }, 300);
+    setTimeout(() => {
+        searchInput.focus();
+    }, 300);
 
-    });
-}
+});
 
 
-if (searchClose && searchPanel) {
-    searchClose.addEventListener("click", () => {
-        searchPanel.classList.remove("open");
-    });
-}
+searchClose.addEventListener("click", () => {
+
+    searchPanel.classList.remove("open");
+
+});
 
 
 function performSearch() {
-
-    if (!searchInput) return;
 
     const query = searchInput.value.trim().toLowerCase();
 
@@ -723,45 +660,35 @@ function performSearch() {
 
     renderProducts(filtered);
 
-    if (searchPanel) {
-        searchPanel.classList.remove("open");
-    }
+    searchPanel.classList.remove("open");
 
-    const collection = document.getElementById("collection");
-
-    if (collection) {
-        collection.scrollIntoView({
-            behavior: "smooth"
-        });
-    }
+    document.getElementById("collection").scrollIntoView({
+        behavior: "smooth"
+    });
 
     if (filtered.length === 0) {
+
         showToast("No fragrance found. Try another search.");
+
     }
 
 }
 
 
-if (searchSubmit) {
-    searchSubmit.addEventListener("click", performSearch);
-}
+searchSubmit.addEventListener("click", performSearch);
 
-if (searchInput) {
-    searchInput.addEventListener("keydown", (event) => {
+searchInput.addEventListener("keydown", (event) => {
 
-        if (event.key === "Enter") {
-            performSearch();
-        }
+    if (event.key === "Enter") {
+        performSearch();
+    }
 
-    });
-}
+});
 
 
-/* ============================================
-   REVIEWS SLIDER
-============================================ */
+/* REVIEWS SLIDER */
 
-/* Placeholder content — replace with actual customer reviews. */
+/* Placeholder content â€” replace with actual customer reviews. */
 
 const reviews = [
 
@@ -792,8 +719,6 @@ const reviewDots = document.getElementById("reviewDots");
 
 function renderReviewDots() {
 
-    if (!reviewDots) return;
-
     reviewDots.innerHTML = "";
 
     reviews.forEach((review, index) => {
@@ -821,44 +746,32 @@ function renderReviewDots() {
 
 function updateReview() {
 
-    if (reviewText) {
-        reviewText.textContent = reviews[reviewIndex].text;
-    }
+    reviewText.textContent = reviews[reviewIndex].text;
 
-    if (reviewName) {
-        reviewName.textContent = reviews[reviewIndex].name;
-    }
+    reviewName.textContent = reviews[reviewIndex].name;
 
     renderReviewDots();
 
 }
 
 
-const reviewNext = document.getElementById("reviewNext");
-const reviewPrev = document.getElementById("reviewPrev");
+document.getElementById("reviewNext").addEventListener("click", () => {
+
+    reviewIndex = (reviewIndex + 1) % reviews.length;
+
+    updateReview();
+
+});
 
 
-if (reviewNext) {
-    reviewNext.addEventListener("click", () => {
+document.getElementById("reviewPrev").addEventListener("click", () => {
 
-        reviewIndex = (reviewIndex + 1) % reviews.length;
+    reviewIndex =
+        (reviewIndex - 1 + reviews.length) % reviews.length;
 
-        updateReview();
+    updateReview();
 
-    });
-}
-
-
-if (reviewPrev) {
-    reviewPrev.addEventListener("click", () => {
-
-        reviewIndex =
-            (reviewIndex - 1 + reviews.length) % reviews.length;
-
-        updateReview();
-
-    });
-}
+});
 
 
 renderReviewDots();
@@ -875,27 +788,20 @@ setInterval(() => {
 }, 6000);
 
 
-/* ============================================
-   ESCAPE KEY
-============================================ */
+/* ESCAPE KEY */
 
 document.addEventListener("keydown", (event) => {
 
     if (event.key === "Escape") {
 
-        if (searchPanel) {
-            searchPanel.classList.remove("open");
-        }
+        searchPanel.classList.remove("open");
 
-        if (cartOverlay) {
-            cartOverlay.classList.remove("open");
-        }
+        cartOverlay.classList.remove("open");
 
-        if (nav) {
-            nav.classList.remove("open");
-        }
+        nav.classList.remove("open");
 
         document.body.classList.remove("menu-open");
+
         document.body.classList.remove("cart-open");
 
     }
@@ -903,19 +809,13 @@ document.addEventListener("keydown", (event) => {
 });
 
 
-/* ============================================
-   SMOOTH ANCHORS
-============================================ */
+/* SMOOTH ANCHORS */
 
 document.querySelectorAll('a[href^="#"]').forEach(link => {
 
     link.addEventListener("click", function(event) {
 
-        const selector = this.getAttribute("href");
-
-        if (!selector || selector === "#") return;
-
-        const target = document.querySelector(selector);
+        const target = document.querySelector(this.getAttribute("href"));
 
         if (!target) return;
 
@@ -935,8 +835,3 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 updateCart();
 
 
-/* ============================================
-   AURWICK — SCRIPT READY
-============================================ */
-
-console.log("AURWICK PERFUMES — Website loaded successfully.");
