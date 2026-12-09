@@ -160,7 +160,7 @@ for (let i = 0; i < 40; i++) {
 }
 
 
-/* AURWICK CINEMATIC SCROLL SPRAY */
+/* AURWICK CINEMATIC SCROLL SPRAY — DENSE MIST + VISIBLE DROPLETS */
 
 const heroSection = document.querySelector(".hero");
 const heroBottle = document.getElementById("heroBottle");
@@ -170,24 +170,33 @@ const sprayParticles = document.getElementById("sprayParticles");
 
 const sprayParticleData = [];
 if (sprayParticles) {
-    for (let i = 0; i < 34; i++) {
+    // A mix of fine atomized mist and larger, crisp perfume droplets.
+    for (let i = 0; i < 112; i++) {
         const particle = document.createElement("span");
         particle.className = "spray-particle";
         sprayParticles.appendChild(particle);
 
         const seed = i + 1;
+        const isDroplet = i % 4 === 0 || i % 7 === 0;
+        const size = isDroplet
+            ? 2.8 + ((seed * 17) % 34) / 10
+            : 1.1 + ((seed * 13) % 23) / 10;
+
         sprayParticleData.push({
             element: particle,
-            travel: 90 + ((seed * 47) % 410),
-            drift: (((seed * 31) % 150) - 75),
-            size: 1 + ((seed * 13) % 4),
-            phase: 0.35 + ((seed * 17) % 60) / 100
+            travel: 95 + ((seed * 53) % 590),
+            drift: (((seed * 37) % 190) - 95),
+            size,
+            phase: ((seed * 19) % 100) / 100,
+            isDroplet,
+            speed: 0.82 + ((seed * 11) % 35) / 100
         });
 
-        particle.style.width = sprayParticleData[i].size + "px";
-        particle.style.height = sprayParticleData[i].size + "px";
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
         particle.style.right = "0";
-        particle.style.top = (35 + ((seed * 19) % 30)) + "%";
+        particle.style.top = (35 + ((seed * 23) % 30)) + "%";
+        if (!isDroplet) particle.style.opacity = "0";
     }
 }
 
@@ -207,7 +216,7 @@ function updateAurwickSpray() {
         (window.scrollY - heroSection.offsetTop) / maxScroll
     );
 
-    // The crystal cap lifts, stays open during the spray, then settles back.
+    // Crystal cap rises smoothly, remains open during the spray, then closes.
     const opening = smoothStep(0.08, 0.27, progress);
     const closing = 1 - smoothStep(0.82, 0.99, progress);
     const capAmount = opening * closing;
@@ -215,27 +224,29 @@ function updateAurwickSpray() {
     heroCap.style.setProperty("--cap-lift", (-126 * capAmount) + "px");
     heroCap.style.setProperty("--cap-tilt", (-2.5 * capAmount) + "deg");
 
-    // The perfume mist travels from the nozzle toward the LEFT.
-    const sprayIn = smoothStep(0.28, 0.43, progress);
-    const sprayOut = 1 - smoothStep(0.79, 0.97, progress);
+    // Stronger perfume burst, travelling from the nozzle toward the LEFT.
+    const sprayIn = smoothStep(0.25, 0.39, progress);
+    const sprayOut = 1 - smoothStep(0.81, 0.98, progress);
     const sprayAmount = sprayIn * sprayOut;
 
-    heroSpray.style.setProperty("--spray-scale", sprayAmount.toFixed(3));
-    heroSpray.style.setProperty("--spray-opacity", Math.min(1, sprayAmount * 1.25).toFixed(3));
+    heroSpray.style.setProperty("--spray-scale", (sprayAmount * 1.12).toFixed(3));
+    heroSpray.style.setProperty("--spray-opacity", Math.min(1, sprayAmount * 1.55).toFixed(3));
 
     sprayParticleData.forEach((particle, index) => {
-        const life = clamp01(sprayAmount * (1.35 - particle.phase * 0.45));
-        const fade = Math.max(0, 1 - Math.abs(sprayAmount - particle.phase) * 1.7);
+        // Staggered launch gives the spray a pressurized, continuous burst feel.
+        const launch = clamp01((sprayAmount * particle.speed) - particle.phase * 0.12);
+        const life = smoothStep(0.015, 0.42, launch);
         const x = particle.travel * life;
         const y = particle.drift * life;
+        const opacityBase = particle.isDroplet ? 0.96 : 0.66;
+        const opacity = sprayAmount <= 0.001 ? 0 : opacityBase * (0.22 + life * 0.78) * sprayAmount;
 
         particle.element.style.transform =
-            `translate3d(${-x}px, ${y}px, 0) scale(${0.35 + life * 0.9})`;
-        particle.element.style.opacity =
-            (fade * sprayAmount * (0.45 + ((index % 4) * 0.12))).toFixed(3);
+            `translate3d(${-x}px, ${y}px, 0) scale(${particle.isDroplet ? 0.55 + life * 0.9 : 0.35 + life * 0.8})`;
+        particle.element.style.opacity = opacity.toFixed(3);
     });
 
-    heroSection.style.setProperty("--hero-glow-boost", (sprayAmount * 0.24).toFixed(3));
+    heroSection.style.setProperty("--hero-glow-boost", (sprayAmount * 0.34).toFixed(3));
 }
 
 function requestAurwickSprayUpdate() {
