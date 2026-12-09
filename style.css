@@ -1972,3 +1972,35 @@ img {
         height: 180px;
     }
 }
+
+/* ============================================
+   AURWICK — MOBILE SIGNATURE TEXT VISIBILITY FIX
+   Keeps the existing design and animations unchanged.
+============================================ */
+@media (max-width: 768px) {
+    .hero-visual {
+        overflow: visible;
+    }
+
+    .hero-bottom-label {
+        bottom: -24px !important;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 8;
+        width: max-content;
+        max-width: 100%;
+        text-align: center;
+        white-space: nowrap;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-bottom-label {
+        bottom: -20px !important;
+        letter-spacing: 3px;
+        font-size: 8px;
+    }
+}
