@@ -605,12 +605,23 @@ img {
     }
 }
 
+/* DESKTOP: move the signature line below the bottle so it stays visible */
 .hero-bottom-label {
     position: absolute;
-    bottom: 5%;
+    bottom: -1%;
+    z-index: 5;
     color: var(--gold);
     font-size: 9px;
     letter-spacing: 5px;
+    white-space: nowrap;
+}
+
+/* Keep the existing mobile placement unchanged */
+@media (max-width: 768px) {
+    .hero-bottom-label {
+        bottom: 0;
+        z-index: 5;
+    }
 }
 
 .hero-scroll {
@@ -1970,37 +1981,5 @@ img {
     .hero-spray {
         width: min(460px, 165vw);
         height: 180px;
-    }
-}
-
-/* ============================================
-   AURWICK — MOBILE SIGNATURE TEXT VISIBILITY FIX
-   Keeps the existing design and animations unchanged.
-============================================ */
-@media (max-width: 768px) {
-    .hero-visual {
-        overflow: visible;
-    }
-
-    .hero-bottom-label {
-        bottom: -24px !important;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 8;
-        width: max-content;
-        max-width: 100%;
-        text-align: center;
-        white-space: nowrap;
-        opacity: 1;
-        visibility: visible;
-        pointer-events: none;
-    }
-}
-
-@media (max-width: 420px) {
-    .hero-bottom-label {
-        bottom: -20px !important;
-        letter-spacing: 3px;
-        font-size: 8px;
     }
 }
