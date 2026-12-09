@@ -216,33 +216,17 @@ function updateAurwickSpray() {
         (window.scrollY - heroSection.offsetTop) / maxScroll
     );
 
-    // Mobile has a longer scroll runway and gentler movement.
-    const mobileView = window.matchMedia("(max-width: 768px)").matches;
-
-    // Crystal cap rises slowly, stays open, then closes near the end.
-    const opening = mobileView
-        ? smoothStep(0.30, 0.53, progress)
-        : smoothStep(0.08, 0.27, progress);
-
-    const closing = mobileView
-        ? 1 - smoothStep(0.92, 0.995, progress)
-        : 1 - smoothStep(0.82, 0.99, progress);
-
+    // Crystal cap rises smoothly, remains open during the spray, then closes.
+    const opening = smoothStep(0.08, 0.27, progress);
+    const closing = 1 - smoothStep(0.82, 0.99, progress);
     const capAmount = opening * closing;
-    const capLift = mobileView ? 70 : 126;
 
-    heroCap.style.setProperty("--cap-lift", (-capLift * capAmount) + "px");
-    heroCap.style.setProperty("--cap-tilt", (mobileView ? -1.2 : -2.5) * capAmount + "deg");
+    heroCap.style.setProperty("--cap-lift", (-126 * capAmount) + "px");
+    heroCap.style.setProperty("--cap-tilt", (-2.5 * capAmount) + "deg");
 
-    // Spray begins only after the cap has opened; it travels LEFT from the nozzle.
-    const sprayIn = mobileView
-        ? smoothStep(0.56, 0.73, progress)
-        : smoothStep(0.25, 0.39, progress);
-
-    const sprayOut = mobileView
-        ? 1 - smoothStep(0.92, 0.995, progress)
-        : 1 - smoothStep(0.81, 0.98, progress);
-
+    // Stronger perfume burst, travelling from the nozzle toward the LEFT.
+    const sprayIn = smoothStep(0.25, 0.39, progress);
+    const sprayOut = 1 - smoothStep(0.81, 0.98, progress);
     const sprayAmount = sprayIn * sprayOut;
 
     heroSpray.style.setProperty("--spray-scale", (sprayAmount * 1.12).toFixed(3));
@@ -252,8 +236,8 @@ function updateAurwickSpray() {
         // Staggered launch gives the spray a pressurized, continuous burst feel.
         const launch = clamp01((sprayAmount * particle.speed) - particle.phase * 0.12);
         const life = smoothStep(0.015, 0.42, launch);
-        const x = particle.travel * life * (mobileView ? 0.68 : 1);
-        const y = particle.drift * life * (mobileView ? 0.62 : 1);
+        const x = particle.travel * life;
+        const y = particle.drift * life;
         const opacityBase = particle.isDroplet ? 0.96 : 0.66;
         const opacity = sprayAmount <= 0.001 ? 0 : opacityBase * (0.22 + life * 0.78) * sprayAmount;
 
