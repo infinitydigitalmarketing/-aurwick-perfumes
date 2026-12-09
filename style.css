@@ -633,6 +633,152 @@ img {
 }
 
 
+/* ============================================
+   SCROLL-CONTROLLED PERFUME EXPERIENCE
+============================================ */
+
+.scroll-experience {
+    position: relative;
+    height: 350vh;
+    width: 100%;
+    background: #050403;
+    isolation: isolate;
+}
+
+.scroll-experience-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(121, 78, 17, .18),
+            transparent 55%
+        ),
+        #050403;
+}
+
+.scroll-experience-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    z-index: 1;
+    background: #050403;
+    pointer-events: none;
+}
+
+.scroll-experience-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 4, 3, .25),
+            transparent 30%,
+            transparent 70%,
+            rgba(5, 4, 3, .25)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(5, 4, 3, .75),
+            transparent 25%,
+            transparent 75%,
+            rgba(5, 4, 3, .45)
+        );
+}
+
+.scroll-experience-caption {
+    position: absolute;
+    z-index: 3;
+    left: 7%;
+    bottom: 12%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    max-width: 430px;
+}
+
+.scroll-experience-kicker {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 5px;
+}
+
+.scroll-experience-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 55px);
+    line-height: 1;
+    color: var(--white);
+}
+
+.scroll-experience-title em {
+    color: var(--gold-light);
+}
+
+.scroll-experience-progress {
+    position: absolute;
+    z-index: 4;
+    left: 7%;
+    bottom: 7%;
+    width: 86%;
+    height: 1px;
+    background: rgba(214, 166, 56, .25);
+    overflow: hidden;
+}
+
+.scroll-experience-progress span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        var(--gold-dark),
+        var(--gold-light)
+    );
+    box-shadow: 0 0 12px var(--gold);
+}
+
+.scroll-experience-hint {
+    position: absolute;
+    z-index: 4;
+    right: 7%;
+    bottom: 11%;
+    color: rgba(248, 215, 121, .7);
+    font-size: 8px;
+    letter-spacing: 3px;
+    pointer-events: none;
+}
+
+.scroll-experience-hint span {
+    display: inline-block;
+    margin-left: 8px;
+    animation: experienceArrow 1.5s infinite;
+}
+
+@keyframes experienceArrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+
 /* SECTIONS */
 
 .section-padding {
@@ -1587,6 +1733,51 @@ img {
         text-align: center;
     }
 
+    /* SCROLL EXPERIENCE MOBILE */
+
+    .scroll-experience {
+        height: 280vh;
+    }
+
+    .scroll-experience-sticky {
+        min-height: 420px;
+        height: 100svh;
+    }
+
+    .scroll-experience-video {
+        object-fit: contain;
+        width: 100%;
+        height: 100%;
+    }
+
+    .scroll-experience-caption {
+        left: 5%;
+        bottom: 13%;
+        max-width: 75%;
+    }
+
+    .scroll-experience-kicker {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .scroll-experience-title {
+        font-size: clamp(25px, 7vw, 38px);
+    }
+
+    .scroll-experience-progress {
+        left: 5%;
+        width: 90%;
+        bottom: 7%;
+    }
+
+    .scroll-experience-hint {
+        right: 5%;
+        bottom: 10%;
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
 }
 
 
@@ -1622,6 +1813,18 @@ img {
         gap: 25px 14px;
     }
 
+    .scroll-experience {
+        height: 250vh;
+    }
+
+    .scroll-experience-caption {
+        bottom: 14%;
+    }
+
+    .scroll-experience-title {
+        font-size: 27px;
+    }
+
 }
 
 
@@ -1640,7 +1843,9 @@ img {
 
 }
 
+
 /* REMOVE YOUR SIGNATURE SCENT CIRCLE */
+
 .floating-label,
 .floating-label .label-circle {
     display: none !important;
